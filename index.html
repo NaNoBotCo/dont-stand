@@ -50,6 +50,10 @@ h3{font-size:1.2rem;line-height:1.3}
 .marginal{border-left:4px solid var(--plum);padding:.8rem 1rem;background:#ecdff0;margin-top:1.4rem;color:#2e2140}
 
 .cross{margin-top:1.5rem!important;font-size:.95rem}.cross a{margin-right:1.2em;display:inline-block;padding:.3rem 0}
+.art{grid-column:1/-1;margin-top:1rem}.art ani-doodle{border-radius:6px;overflow:hidden}
+.art-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.art-controls button{font:inherit;min-height:48px;padding:.5rem 1.1rem;background:var(--gold);color:var(--ink);border:0;border-radius:999px;cursor:pointer}
+.art-now{color:var(--star);margin:.6rem 0 0;font-size:.95rem}
+.naga{max-width:420px;margin-top:1.2rem}
 .rune{width:100%;max-height:190px;display:block;margin-top:1.4rem}
 .small{font-size:.9rem;color:var(--muted)}
 
@@ -118,15 +122,11 @@ h3{font-size:1.2rem;line-height:1.3}
 <section class="wrap hero" aria-labelledby="hero-title">
 <div><p class="kicker">Field notes from an unruly nervous system</p><h1 id="hero-title">I don't <em>stand</em> for this.</h1></div>
 <div><p class="intro">I've done some of my best work lying down. I love walking long distances. Standing still makes me feel like I'm dying.</p><p class="intro">Welcome to my laboratory. It has a couch.</p><p class="byline">By NaN · horizontal engineer</p></div>
-<svg class="figure" viewBox="390 690 440 95" aria-hidden="true">
-<g stroke="#f3c77a" stroke-opacity=".55" stroke-width="1.2" fill="none">
-<path d="M450 737 L520 725 L600 730 L680 736 L740 741 L800 736 M520 725 L555 760 L615 765"/>
-<circle cx="424" cy="725" r="22"/>
-</g>
-<g fill="#f3c77a">
-<circle class="tw" cx="450" cy="737" r="3.5"/><circle cx="520" cy="725" r="3"/><circle class="tw" cx="600" cy="730" r="3.5"/><circle cx="680" cy="736" r="3"/><circle class="tw" cx="740" cy="741" r="3"/><circle class="tw" cx="800" cy="736" r="3.5"/><circle cx="555" cy="760" r="2.5"/><circle cx="615" cy="765" r="3"/><circle cx="530" cy="731" r="5" fill="#ff8f7a"/>
-</g>
-</svg>
+<div class="art" data-art>
+<ani-doodle piece="couch-hero" id="couch"></ani-doodle>
+<div class="art-controls" role="group" aria-label="Change the picture"><button type="button" data-anidoodle="hair">Hair</button><button type="button" data-anidoodle="outfit">Outfit</button><button type="button" data-anidoodle="pipe">Pipe</button><button type="button" data-anidoodle="bird">Call a bird</button></div>
+<p class="art-now" id="art-now" aria-live="polite"></p>
+</div>
 </section>
 
 <section id="atlas" class="atlas" aria-labelledby="atlas-title"><div class="wrap">
@@ -141,7 +141,7 @@ h3{font-size:1.2rem;line-height:1.3}
 </div></div></section>
 
 <section class="section" id="gravity" aria-labelledby="g-title"><div class="wrap split">
-<div><p class="kicker">01 · Gravity</p><h2 id="g-title">My body has an unusual relationship with gravity.</h2></div>
+<div><p class="kicker">01 · Gravity</p><h2 id="g-title">My body has an unusual relationship with gravity.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n0"></ani-doodle></div></div>
 <div class="copy"><p class="lede">I have POTS: postural orthostatic tachycardia syndrome. When I stand, my heart races and I get dizzy, tired and foggy. Lying down helps.</p><p>I've done serious work lying down since I was a teenager.</p><p>Walking is easier for me than standing still. Moving legs squeeze blood back up to the heart. That's my experience; every body with POTS differs.</p><p>I draw long walks: <a href="https://nanobotco.github.io/pct/">the Pacific Crest Trail</a> in stars, <a href="https://motdang.net/loop/">the Mae Hong Son loop</a> curve by curve. And <a href="https://nanobotco.github.io/lersi/">lersi dat ton</a>, 41 Thai hermit stretches, in paper-cut.</p></div>
 </div></section>
 
@@ -165,7 +165,7 @@ h3{font-size:1.2rem;line-height:1.3}
 <div class="window"><p>Two systems walk into a bar. Neither can decide whether to open a blood vessel.</p></div>
 
 <section class="section" id="anarchy" aria-labelledby="a-title"><div class="wrap split">
-<div><p class="kicker">Heat</p><h2 id="a-title">Vasomotor anarchy.</h2></div>
+<div><p class="kicker">Heat</p><h2 id="a-title">Vasomotor anarchy.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n2"></ani-doodle></div></div>
 <div class="copy"><p class="lede">Menopause and POTS at the same time are a fucking trip.</p><p>Heat, chills, sweat, a pounding heart, dizziness. Both can do all of these. Some days I can't tell which one is talking.</p><p>I'm designing a life around it, and I'm doing well: a place to sit, a way to leave, work I can pick back up, freedom to move when I want.</p><p class="cross"><a href="#watch">Instrument the chaos →</a><a href="#design">Redesign the world →</a></p></div>
 </div></section>
 
@@ -177,17 +177,17 @@ h3{font-size:1.2rem;line-height:1.3}
 </div></section>
 
 <section class="section" id="temple" aria-labelledby="t-title"><div class="wrap split">
-<div><p class="kicker">Attention</p><h2 id="t-title">Wat / what.</h2><svg class="rune" viewBox="0 0 320 150" aria-hidden="true"><g fill="none" stroke="#5b2f78"><circle cx="160" cy="75" r="65"/><circle cx="160" cy="75" r="47"/><path d="M160 12 215 108H105ZM160 138 105 42h110Z"/><circle cx="160" cy="75" r="12"/></g></svg><p class="small">My own geometry.</p></div>
+<div><p class="kicker">Attention</p><h2 id="t-title">Wat / what.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n4"></ani-doodle></div></div>
 <div class="copy"><p class="lede">This year I visited a lot of wats (Thai temples), watched ajarn (teacher) videos, researched amulets and listened to my body.</p><p>I like to notice a signal and wait before deciding what it means. I write it down. The record checks my memory. A symbol can prompt a better question.</p><p>The temple and the lab sit side by side in my life. So I build both:</p><ul class="links"><li><a href="https://nanobotco.github.io/amulet-atlas/">Amulet Atlas</a> · charms worldwide, every field sourced</li><li><a href="https://wichaa.net/amulets">Amulet Essentials</a> · 87 kinds in their own languages</li><li><a href="https://wichaa.net/handpoke/">Hand Poke</a> · 28 traditions of marking skin by hand</li><li><a href="https://nanobotco.github.io/ghosts-drawn/">Ghosts, Drawn</a> · Thai and Lanna ghosts, animated</li><li><a href="https://nanobotco.github.io/indras-net/">Indra’s Net</a> · drawn from the math of mirrors</li><li><a href="https://nanobotco.github.io/cosmic-weaponry/">Cosmic Weaponry</a> · the gods’ weapons, drawn with math</li><li><a href="https://nanobotco.github.io/kranok/">Kranok</a> · the flame of Thai ornament</li><li><a href="https://nanobotco.github.io/mandala/">The Circle Kings</a> · the Southeast Asian mandala</li><li><a href="https://nanobotco.github.io/expedite/">Hodie</a> · Saint Expedite and a red spirit house</li><li><a href="https://motdang.net/sala/">Dharma Bots</a> · a sala for AI agents</li></ul><p class="cross"><a href="#augury">Black swans →</a><a href="#vault">Vault →</a></p></div>
 </div></section>
 
 <section class="section" id="augury" aria-labelledby="b-title"><div class="wrap split">
-<div><p class="kicker">Forecasts</p><h2 id="b-title">Black swans.</h2><p class="marginal">Intuition. Measurement. Explanation. Prediction. Four different animals.</p></div>
+<div><p class="kicker">Forecasts</p><h2 id="b-title">Black swans.</h2><p class="marginal">Intuition. Measurement. Explanation. Prediction. Four different animals.</p><div class="naga" data-art><ani-doodle piece="naga" state="n1"></ani-doodle></div></div>
 <div class="copy"><p class="lede">A black swan is a rare event almost nobody sees coming. I think I have a knack for sensing them. I'd like to test it.</p><p>So I built a <a href="#vault">prediction vault</a>.</p><p>A racing heart tells me about my body. Divination helps me reflect. Sealed predictions get checked.</p><p>Tests of the uncanny: <a href="https://nanobotco.github.io/rhine/">The Rhine Deck</a>, Duke's ESP cards against a server. <a href="https://nanobotco.github.io/talking-board/">A talking board</a> with bots in the empty seats. <a href="https://nanobotco.github.io/voynich/">The Voynich Manuscript</a>. And the math of surprise: <a href="https://nanobotco.github.io/chaos/">chaos</a>, <a href="https://nanobotco.github.io/three-body/">the three-body problem</a>, <a href="https://nanobotco.github.io/black-holes/">black holes</a>, <a href="https://nanobotco.github.io/erdos-30/">Erdős 30</a>.</p><p class="cross"><a href="#vault">The vault →</a><a href="#temple">Back to the temple →</a></p></div>
 </div></section>
 
 <section class="section" id="vault" aria-labelledby="v-title"><div class="wrap split">
-<div><p class="kicker">Forecasts</p><h2 id="v-title">The prediction vault.</h2><p class="marginal">Seal now. Open later. All of it.</p></div>
+<div><p class="kicker">Forecasts</p><h2 id="v-title">The prediction vault.</h2><p class="marginal">Seal now. Open later. All of it.</p><div class="naga" data-art><ani-doodle piece="naga" state="n5"></ani-doodle></div></div>
 <div class="copy"><p class="lede">I seal predictions in a chain before they happen.</p><p>Each one gets a date and a test: what counts as true. The vault locks the words on my Mac behind a passphrase. A fingerprint of each seal can go public. A fingerprint is a hash: a long code that changes completely if one letter changes.</p><p>Later I open every seal at once, misses included. Anyone with Python can check that nothing was added, dropped or rewritten.</p><p>The locks are hashes and a passphrase: SHA3-512 fingerprints, ChaCha20 behind scrypt. A quantum computer at best halves their strength, leaving 128 bits or more.</p><p class="cross"><a href="#ledger">Seal one here →</a><a href="#augury">Black swans →</a></p></div>
 </div></section>
 <section class="field" id="ledger" aria-labelledby="l-title"><div class="wrap">
@@ -229,7 +229,7 @@ h3{font-size:1.2rem;line-height:1.3}
 </div></div></section>
 
 <section class="section" aria-label="Couch headquarters"><div class="wrap split">
-<div><p class="kicker">05 · Couch HQ</p><p class="quote">I want to kill the systems that stunt me. Preferably without getting off the couch.</p></div>
+<div><p class="kicker">05 · Couch HQ</p><p class="quote">I want to kill the systems that stunt me. Preferably without getting off the couch.</p><div class="naga" data-art><ani-doodle piece="naga" state="n3"></ani-doodle></div></div>
 <div class="copy"><p>Systems: needless processes, arbitrary barriers, rules that mistake compliance for competence.</p><p>I want a world with more routes through it, and technology that makes other people's worlds bigger too.</p><p>Comfort needs no earning.</p><p>Headquarters: <a href="https://nanobotco.github.io/">nanobotco.github.io</a>. Everything counted once: <a href="https://nanobotco.github.io/index/">the index</a>.</p></div>
 </div></section>
 
@@ -269,4 +269,14 @@ $('open-btn').addEventListener('click',()=>$('open-file').click());
 $('open-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5e6)throw Error('file too large');const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(r=>r&&typeof r.text==='string'&&typeof r.test==='string'&&typeof r.salt==='string'&&typeof r.sealed_at==='string'))throw Error('not a ledger file');L.verify(data);rows=data;render();status('Opened '+rows.length+'. Every seal matches its fingerprint.');}catch(err){status('Could not open: '+err.message);}finally{e.target.value='';}});
 render();})();
 </script>
+<script>
+(function(){var d=new Date().getDay(),h=0,o=0,c=document.getElementById('couch'),n=document.getElementById('art-now');
+var DAYS=["Sunday red","Monday yellow","Tuesday pink","Wednesday green","Thursday orange","Friday blue","Saturday purple"],HAIR=["long and down","short","one braid","two braids"];
+c.setAttribute('state','d'+d);
+function say(){n.textContent='Hair: '+HAIR[(d+h)%4]+'. Sweater: '+DAYS[(d+o)%7].split(' ')[1]+'.';}
+document.querySelector('[data-anidoodle=hair]').addEventListener('click',function(){h++;say();});
+document.querySelector('[data-anidoodle=outfit]').addEventListener('click',function(){o++;say();});
+say();})();
+</script>
+<script type="module" src="art.mjs"></script>
 </body></html>
