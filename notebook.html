@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Somatic Archaeology: a notebook for Body, World, Mind and Future, in your own browser.">
+<meta name="theme-color" content="#1d1838"><title>The notebook — I Don't Stand for This</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.order{font:clamp(1.2rem,2.6vw,1.6rem)/1.35 var(--serif);margin-top:1.4rem;color:var(--red)}
+.streams{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.streams label{display:flex;align-items:center;min-height:48px;margin:0;padding:.3rem .6rem;border:1px solid #6b5a3a;background:#ffffff0d;cursor:pointer}
+.streams label:has(input:checked){background:var(--gold);color:var(--lacquer);border-color:var(--gold)}
+.lab-panel .help{font-size:.85rem;color:#e2d6c6;margin-top:.25rem}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.switch{display:flex!important;align-items:center;gap:.6rem;min-height:48px;font-size:1rem!important;cursor:pointer}
+.switch input{width:1.6rem!important;height:1.6rem!important}
+.confirm{margin-top:.6rem;padding:.8rem;border:1px solid var(--red)}
+.viewbar{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:end;margin-top:1.2rem}
+.viewbar fieldset{border:0;margin:0;padding:0}.viewbar legend,.viewbar label{font-size:.95rem;display:block;margin-bottom:.3rem}
+.seg{display:flex}.seg label{display:flex;align-items:center;min-height:48px;padding:.3rem .9rem;border:1px solid var(--line);background:#fbf4e8;cursor:pointer;margin:0}
+.seg label:has(input:checked){background:var(--lacquer);color:var(--star)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.viewbar select,.pat select{min-height:48px;padding:.5rem;font:inherit;background:#fbf4e8;border:1px solid #b9a7ba;color:var(--ink);max-width:100%}
+.day{margin-top:1.8rem;border-top:2px solid var(--ink);padding-top:.6rem}
+.day h3{font-family:var(--serif);font-weight:400;font-size:1.35rem}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-top:.6rem}
+.lane h4{margin:0 0 .3rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.lane .none{color:var(--muted);font-size:.9rem}
+.entry{background:#fbf4e8;border:1px solid var(--line);border-left:5px solid var(--c,#999);padding:.6rem .7rem;margin:0 0 .6rem;font-size:.95rem;overflow-wrap:anywhere}
+.entry .meta{font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center}
+.entry p{margin:.3rem 0 0}.entry .k{font-weight:700}
+.entry .tags{font-size:.85rem;color:var(--muted)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .45rem;border:1.5px dashed var(--ink);background:#fff}
+.entry.example{background:repeating-linear-gradient(135deg,#fbf4e8 0 10px,#f1e7cf 10px 20px)}
+.entry .actions button{margin-top:.4rem;min-height:44px;padding:.3rem .8rem;font-size:.88rem;background:transparent;border:1px solid #b7a689;color:var(--ink);border-radius:2px;font-weight:600}
+.entry textarea{width:100%;min-height:80px;margin-top:.4rem;padding:.5rem;font:inherit;border:1px solid #b9a7ba}
+.s-body{--c:#9a2a22}.s-world{--c:#22584a}.s-mind{--c:#5b2f78}.s-future{--c:#b8862a}
+.list{list-style:none;padding:0;margin:1.2rem 0 0}
+.pat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem;margin-top:1.2rem}
+.pat label{display:block;font-size:.95rem;margin-bottom:.3rem}.pat select{width:100%}
+.result{margin-top:1.2rem;font-size:1.05rem;max-width:62ch}
+.result .big{font:2.2rem/1.1 var(--serif)}
+@media(max-width:760px){.lanes{grid-template-columns:1fr}.lane.empty{display:none}.pat{grid-template-columns:1fr}}
+</style>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast"><a href="./">NaN · I Don't Stand for This</a><span class="tools"><button type="button" id="quiet" aria-pressed="false">Quiet</button><button type="button" id="bigger" aria-pressed="false">A+</button></span></header>
+
+<main id="main">
+<section class="section" aria-labelledby="nb-title"><div class="wrap split">
+<div><p class="kicker">Somatic Archaeology</p><h1 id="nb-title" style="font-size:clamp(2.6rem,8vw,5rem)">The notebook.</h1></div>
+<div class="copy"><p class="lede">I dig through my own days like they're a dig site. My heart went to 120 lying on the couch, the sky over Chiang Mai went orange with smoke, I couldn't find a word for an hour, I had a hunch about Tuesday, and which of those belong together, if any, I don't know yet, and I'd rather not decide at three in the afternoon in the middle of a hot flash.</p><p>Vasomotor anarchy doesn't come with a legend. So I write down what happened in one box and what I think it means in another, and later, much later, I go looking for patterns, lying down, with tea.</p>
+<p class="order">Record first. Interpret second. Test third.</p><p class="note" style="margin-top:.6rem">That's the order the boxes come in. Four streams: Body is what my body did, World is what happened around me, Mind is what I thought or felt, Future is what I expect.</p></div>
+</div></section>
+
+<noscript><section class="section"><div class="wrap"><p>The notebook needs JavaScript to write and sort entries. The rest of this page still reads.</p></div></section></noscript>
+
+<section class="field" aria-labelledby="w-title"><div class="wrap">
+<p class="kicker">Record</p><h2 id="w-title">Write it down.</h2>
+<div class="lab-grid">
+<form class="lab-panel" id="entry-form" novalidate>
+<label for="f-time">When</label><input id="f-time" name="time" type="datetime-local" required>
+<fieldset><legend>Stream</legend><div class="streams">
+<label><input type="radio" name="stream" value="body" checked> Body</label>
+<label><input type="radio" name="stream" value="world"> World</label>
+<label><input type="radio" name="stream" value="mind"> Mind</label>
+<label><input type="radio" name="stream" value="future"> Future</label>
+</div></fieldset>
+<label for="f-obs">What happened, what I noticed</label><textarea id="f-obs" name="obs" required maxlength="4000" aria-describedby="obs-help"></textarea>
+<p class="help" id="obs-help">Just the thing itself. "Heart 118 lying down, hands cold."</p>
+<div id="body-nums"><fieldset><legend>Numbers, if I have them</legend><div class="nums">
+<div><label for="f-hr">Heart rate</label><input id="f-hr" name="hr" type="number" inputmode="numeric" min="20" max="250" step="1"></div>
+<div><label for="f-rating">How bad, 0–10</label><select id="f-rating" name="rating"><option value="">—</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+</div></fieldset></div>
+<p class="help" id="future-help" hidden>Something I expect. If I want it sealed and checked later, it goes in <a href="vault.html">the vault</a> too.</p>
+<label for="f-interp">What I think it means (optional, can wait)</label><textarea id="f-interp" name="interp" maxlength="4000"></textarea>
+<label for="f-tags">Tags (optional, commas between)</label><input id="f-tags" name="tags" type="text" autocomplete="off" aria-describedby="tags-help" maxlength="400">
+<p class="help" id="tags-help">heat, salt, rain, deadline</p>
+<button type="submit">Write it down</button>
+<p class="help" id="draft-note"></p>
+</form>
+<div class="lab-panel" aria-labelledby="where-title">
+<h3 id="where-title">Where the notes are</h3>
+<p id="where" class="help" style="font-size:.95rem;color:var(--star)"></p>
+<label class="switch"><input type="checkbox" id="saving"> Save my notes on this device</label>
+<p class="help">This page has no server. Notes go into this browser's own storage on this device (localStorage, under the name ds-notebook), and only once the box is ticked. Unticking it wipes that stored copy; the notes stay on the open page until you leave.</p>
+<div class="actions"><button type="button" id="export" class="secondary">Export a file</button><button type="button" id="import-btn" class="secondary">Import a file</button><input type="file" id="import-file" accept=".json,application/json" hidden></div>
+<fieldset style="margin-top:.6rem"><legend>When importing</legend>
+<label class="switch"><input type="radio" name="imode" value="merge" checked> Add to what's here</label>
+<label class="switch"><input type="radio" name="imode" value="replace"> Replace what's here</label></fieldset>
+<div class="actions"><button type="button" id="example" class="secondary">Load an example week — invented, to show how it works</button><button type="button" id="unexample" class="secondary" hidden>Remove the example week</button></div>
+<div class="actions"><button type="button" id="wipe" class="danger">Delete everything</button></div>
+<div class="confirm" id="wipe-confirm" hidden><p id="wipe-q"></p><div class="actions"><button type="button" id="wipe-yes" class="danger">Yes, delete them</button><button type="button" id="wipe-no" class="secondary">Cancel</button></div></div>
+</div>
+</div>
+<p id="status" role="status" class="note" style="margin-top:.8rem;font-size:1rem"></p>
+</div></section>
+
+<section class="section" aria-labelledby="v-title"><div class="wrap">
+<p class="kicker">Interpret</p><h2 id="v-title">The days, side by side.</h2>
+<p class="note" style="margin-top:.6rem">Each stream in its own lane. A thought can be added to an entry later.</p>
+<div class="viewbar">
+<fieldset><legend>View</legend><div class="seg"><label><input type="radio" name="view" value="lanes" checked> Timeline</label><label><input type="radio" name="view" value="list"> List</label></div></fieldset>
+<div><label for="filter">Stream</label><select id="filter"><option value="">All four</option><option value="body">Body</option><option value="world">World</option><option value="mind">Mind</option><option value="future">Future</option></select></div>
+</div>
+<div id="view" aria-live="off"><p class="note" style="margin-top:1.2rem">No entries yet.</p></div>
+</div></section>
+
+<section class="section" aria-labelledby="p-title"><div class="wrap">
+<p class="kicker">Test</p><h2 id="p-title">Does one thing follow another?</h2>
+<p class="note" style="margin-top:.6rem;max-width:62ch">Pick a stream or a tag, then another, and a window. The count is how often the second showed up after the first, next to how often it shows up at all.</p>
+<form class="pat" id="pat-form">
+<div><label for="pa">First</label><select id="pa"></select></div>
+<div><label for="pb">Then</label><select id="pb"></select></div>
+<div><label for="pw">Within</label><select id="pw"><option value="same">the same day</option><option value="next">the next day</option><option value="three">3 days</option></select></div>
+<div><button type="submit" class="btn">Count</button></div>
+</form>
+<div id="result" class="result" role="status"></div>
+</div></section>
+
+<p class="onward">This is the dig. The bones it's digging for, gravity and blood and heat, are <a href="body.html">over on the body page</a>, or <a href="./">back to the couch</a>.</p>
+</main>
+<footer class="footer"><div class="wrap">NaN · Field notes · No reason to stand up.</div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var STREAMS={body:'Body',world:'World',mind:'Mind',future:'Future'},ORDER=['body','world','mind','future'];
+var K_ON='ds-notebook-saving',K_DATA='ds-notebook-entries',K_DRAFT='ds-notebook-draft';
+var LS=null,SS=null;try{LS=window.localStorage;LS.getItem('x');}catch(e){LS=null;}try{SS=window.sessionStorage;SS.getItem('x');}catch(e){SS=null;}
+var entries=[],saving=false;
+var status=function(t){$('status').textContent=t;};
+var uid=function(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():'e'+Date.now().toString(36)+Math.random().toString(36).slice(2);};
+var pad=function(n){return String(n).padStart(2,'0');};
+var localISO=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());};
+var dayOf=function(t){return t.slice(0,10);};
+var parseT=function(t){var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(t);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):null;};
+var addDays=function(day,n){var d=parseT(day+'T12:00');d.setDate(d.getDate()+n);return localISO(d).slice(0,10);};
+var el=function(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
+var cleanTags=function(s){return String(s||'').split(',').map(function(x){return x.trim().toLowerCase().slice(0,40);}).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i;}).slice(0,20);};
+
+// ---- validation, shared by import and storage load
+function check(r,i){
+  var where='entry '+(i+1)+': ';
+  if(!r||typeof r!=='object'||Array.isArray(r))throw Error(where+'not an entry');
+  if(!STREAMS[r.stream])throw Error(where+'stream must be body, world, mind or future');
+  if(typeof r.t!=='string'||!parseT(r.t))throw Error(where+'time must look like 2026-12-05T14:30');
+  if(typeof r.obs!=='string'||!r.obs.trim())throw Error(where+'needs an observation');
+  if(r.obs.length>4000)throw Error(where+'observation too long');
+  if(r.interp!=null&&(typeof r.interp!=='string'||r.interp.length>4000))throw Error(where+'interpretation must be text');
+  if(r.tags!=null&&(!Array.isArray(r.tags)||r.tags.some(function(x){return typeof x!=='string';})))throw Error(where+'tags must be a list of words');
+  if(r.hr!=null&&r.hr!==''&&!(typeof r.hr==='number'&&r.hr>=20&&r.hr<=250))throw Error(where+'heart rate must be 20–250');
+  if(r.rating!=null&&r.rating!==''&&!(Number.isInteger(r.rating)&&r.rating>=0&&r.rating<=10))throw Error(where+'rating must be 0–10');
+  return {id:typeof r.id==='string'&&r.id?r.id.slice(0,64):uid(),t:r.t.slice(0,16),stream:r.stream,obs:r.obs.trim(),interp:(r.interp||'').trim(),tags:cleanTags((r.tags||[]).join(',')),hr:typeof r.hr==='number'?Math.round(r.hr):null,rating:Number.isInteger(r.rating)?r.rating:null,example:r.example===true};
+}
+function parseFile(text){
+  var d=JSON.parse(text),list=Array.isArray(d)?d:(d&&Array.isArray(d.entries)?d.entries:null);
+  if(!list)throw Error('not a notebook file');
+  if(list.length>20000)throw Error('too many entries');
+  return list.map(check);
+}
+
+// ---- storage
+function save(){if(!saving||!LS)return;try{LS.setItem(K_DATA,JSON.stringify({format:'ds-notebook-v1',entries:entries}));}catch(e){status('This browser would not store the notes (it may be full or private). They are still on the open page; export a file.');}}
+function draftStore(){return saving&&LS?LS:SS;}
+function where(){
+  var n=entries.length,s=n+(n===1?' note':' notes');
+  $('where').textContent=saving?(s+' saved in this browser on this device. They come back when you return.'):(s+' on this open page only. Leave or reload and they are gone, unless you export a file or tick the box below.');
+  $('draft-note').textContent=saving?'A half-written entry is saved as you type and comes back after a reload.':'A half-written entry is saved for this tab only, and comes back after a reload in the same tab.';
+}
+
+// ---- drafts
+var form=$('entry-form');
+function readForm(){return {time:form.time.value,stream:(form.querySelector('input[name=stream]:checked')||{}).value||'body',obs:form.obs.value,interp:form.interp.value,tags:form.tags.value,hr:form.hr.value,rating:form.rating.value};}
+function saveDraft(){var st=draftStore();if(!st)return;try{var d=readForm();if(d.obs||d.interp||d.tags||d.hr)st.setItem(K_DRAFT,JSON.stringify(d));else st.removeItem(K_DRAFT);}catch(e){}}
+function clearDraft(){[LS,SS].forEach(function(s){try{s&&s.removeItem(K_DRAFT);}catch(e){}});}
+function loadDraft(){var raw=null;try{raw=(LS&&LS.getItem(K_DRAFT))||(SS&&SS.getItem(K_DRAFT));}catch(e){}if(!raw)return false;try{var d=JSON.parse(raw);if(d.time&&parseT(d.time))form.time.value=d.time;var r=form.querySelector('input[name=stream][value="'+d.stream+'"]');if(r)r.checked=true;form.obs.value=d.obs||'';form.interp.value=d.interp||'';form.tags.value=d.tags||'';form.hr.value=d.hr||'';form.rating.value=d.rating||'';return true;}catch(e){return false;}}
+function streamUI(){var s=readForm().stream;$('body-nums').hidden=s!=='body';$('future-help').hidden=s!=='future';}
+form.addEventListener('input',saveDraft);form.addEventListener('change',function(){streamUI();saveDraft();});
+form.addEventListener('submit',function(e){
+  e.preventDefault();var d=readForm();
+  if(!d.obs.trim()){status('The observation box is the one that needs words.');form.obs.focus();return;}
+  if(!parseT(d.time)){status('When did it happen? The time box needs a date and time.');form.time.focus();return;}
+  var hr=d.hr===''?null:Number(d.hr);
+  if(hr!=null&&!(hr>=20&&hr<=250)){status('Heart rate between 20 and 250, or leave it empty.');form.hr.focus();return;}
+  var row={id:uid(),t:d.time.slice(0,16),stream:d.stream,obs:d.obs.trim(),interp:d.interp.trim(),tags:cleanTags(d.tags),hr:d.stream==='body'&&hr!=null?Math.round(hr):null,rating:d.stream==='body'&&d.rating!==''?Number(d.rating):null,example:false};
+  entries.push(row);save();clearDraft();
+  form.obs.value='';form.interp.value='';form.tags.value='';form.hr.value='';form.rating.value='';form.time.value=localISO(new Date());
+  render();status('Written down: '+STREAMS[row.stream]+', '+row.t.replace('T',' ')+'.'+(saving?'':' On this page only.'));form.obs.focus();
+});
+
+// ---- views
+function sorted(){return entries.slice().sort(function(a,b){return a.t<b.t?1:a.t>b.t?-1:0;});}
+function card(r){
+  var li=el('article',null,'entry s-'+r.stream+(r.example?' example':''));
+  var meta=el('div',null,'meta');meta.append(el('b',STREAMS[r.stream]),el('span',r.t.slice(11,16)+' · '+r.t.slice(0,10)));
+  if(r.example)meta.append(el('span','Example, invented','badge'));
+  li.append(meta);
+  var p=el('p');p.append(el('span','Noticed: ','k'),document.createTextNode(r.obs));li.append(p);
+  if(r.hr!=null||r.rating!=null){li.append(el('p',[r.hr!=null?'Heart '+r.hr:'',r.rating!=null?'Bad '+r.rating+'/10':''].filter(Boolean).join(' · ')));}
+  if(r.interp){var q=el('p');q.append(el('span','Thought: ','k'),document.createTextNode(r.interp));li.append(q);}
+  if(r.tags.length)li.append(el('p','Tags: '+r.tags.join(', '),'tags'));
+  var acts=el('div',null,'actions'),th=el('button',r.interp?'Change the thought':'Add a thought'),del=el('button','Delete');
+  th.type=del.type='button';
+  th.addEventListener('click',function(){
+    if(li.querySelector('textarea'))return;
+    var lab=el('label','What I think it means'),ta=el('textarea'),id='t-'+r.id;lab.htmlFor=id;ta.id=id;ta.value=r.interp;ta.maxLength=4000;
+    var ok=el('button','Save the thought');ok.type='button';
+    ok.addEventListener('click',function(){r.interp=ta.value.trim();save();render();status('Thought saved.');});
+    li.append(lab,ta,ok);ta.focus();
+  });
+  del.addEventListener('click',function(){entries=entries.filter(function(x){return x!==r;});save();render();status('Entry deleted.');});
+  acts.append(th,del);li.append(acts);return li;
+}
+function render(){
+  var v=$('view'),mode=(document.querySelector('input[name=view]:checked')||{}).value,f=$('filter').value;
+  var list=sorted().filter(function(r){return !f||r.stream===f;});
+  v.replaceChildren();
+  if(!list.length){v.append(el('p',entries.length?'Nothing in this stream yet.':'No entries yet.','note'));}
+  else if(mode==='list'){var ol=el('ol',null,'list');list.forEach(function(r){var li=el('li');li.append(card(r));ol.append(li);});v.append(ol);}
+  else{
+    var days={},order=[];list.forEach(function(r){var d=dayOf(r.t);if(!days[d]){days[d]=[];order.push(d);}days[d].push(r);});
+    order.forEach(function(d){
+      var sec=el('section',null,'day'),dt=parseT(d+'T12:00');
+      var h=el('h3',dt.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'}));sec.append(h);
+      var lanes=el('div',null,'lanes');
+      (f?[f]:ORDER).forEach(function(s){
+        var items=days[d].filter(function(r){return r.stream===s;}).reverse();
+        var lane=el('div',null,'lane'+(items.length?'':' empty'));lane.append(el('h4',STREAMS[s]));
+        if(items.length)items.forEach(function(r){lane.append(card(r));});else lane.append(el('p','—','none'));
+        lanes.append(lane);
+      });
+      sec.append(lanes);v.append(sec);
+    });
+  }
+  var hasEx=entries.some(function(r){return r.example;});$('unexample').hidden=!hasEx;$('example').hidden=hasEx;
+  options();where();
+}
+document.querySelectorAll('input[name=view]').forEach(function(r){r.addEventListener('change',render);});
+$('filter').addEventListener('change',render);
+
+// ---- patterns
+function options(){
+  ['pa','pb'].forEach(function(id){
+    var s=$(id),cur=s.value;s.replaceChildren();
+    var g1=el('optgroup');g1.label='Streams';ORDER.forEach(function(k){var o=el('option',STREAMS[k]);o.value='s:'+k;g1.append(o);});s.append(g1);
+    var tags=[];entries.forEach(function(r){r.tags.forEach(function(t){if(tags.indexOf(t)<0)tags.push(t);});});tags.sort();
+    if(tags.length){var g2=el('optgroup');g2.label='Tags';tags.forEach(function(t){var o=el('option','#'+t);o.value='t:'+t;g2.append(o);});s.append(g2);}
+    if(cur&&[].some.call(s.options,function(o){return o.value===cur;}))s.value=cur;else if(id==='pb'&&s.options[1])s.selectedIndex=1;
+  });
+}
+function matches(r,key){return key.slice(0,2)==='s:'?r.stream===key.slice(2):r.tags.indexOf(key.slice(2))>=0;}
+function label(key){return key.slice(0,2)==='s:'?STREAMS[key.slice(2)]:'#'+key.slice(2);}
+$('pat-form').addEventListener('submit',function(e){
+  e.preventDefault();var A=$('pa').value,B=$('pb').value,w=$('pw').value,out=$('result');out.replaceChildren();
+  if(!entries.length){out.append(el('p','No entries to count yet.'));return;}
+  var as=entries.filter(function(r){return matches(r,A);}),bs=entries.filter(function(r){return matches(r,B);});
+  var k=0;as.forEach(function(a){var ta=parseT(a.t).getTime(),da=dayOf(a.t);
+    if(bs.some(function(b){if(b===a)return false;var tb=parseT(b.t).getTime(),db=dayOf(b.t);
+      if(w==='same')return db===da&&tb>=ta;if(w==='next')return db===addDays(da,1);return tb>ta&&tb-ta<=72*3600e3;}))k++;});
+  var allDays={},bDays={};entries.forEach(function(r){allDays[dayOf(r.t)]=1;});bs.forEach(function(r){bDays[dayOf(r.t)]=1;});
+  var D=Object.keys(allDays).length,DB=Object.keys(bDays).length,win={same:'later the same day',next:'the next day',three:'within 3 days after'}[w];
+  out.append(el('p',k+' of '+as.length,'big'));
+  out.append(el('p','times '+label(A)+' came up, '+label(B)+' showed up '+win+'. For comparison, '+label(B)+' shows up on '+DB+' of the '+D+' days with any notes.'));
+  var small=as.length<5||k<3;
+  out.append(el('p',(small?(as.length===0?label(A)+' isn’t in the notes yet. ':k+(k===1?' time':' times')+' — too few to mean much. '):'')+'This counts things that happened near each other in your own notes. Near isn’t cause.','note'));
+  if(entries.some(function(r){return r.example;}))out.append(el('p','The count includes the invented example week.','note'));
+});
+
+// ---- saving switch, export, import, wipe, example
+$('saving').addEventListener('change',function(e){
+  saving=e.target.checked;
+  if(!LS){saving=false;e.target.checked=false;status('This browser has no storage for this page. Export a file instead.');where();return;}
+  try{
+    if(saving){LS.setItem(K_ON,'1');save();var d=SS&&SS.getItem(K_DRAFT);if(d){LS.setItem(K_DRAFT,d);SS.removeItem(K_DRAFT);}status('Saving to this device from now on.');}
+    else{var dr=LS.getItem(K_DRAFT);LS.removeItem(K_ON);LS.removeItem(K_DATA);LS.removeItem(K_DRAFT);if(dr&&SS)SS.setItem(K_DRAFT,dr);status('Stored copy wiped from this device. The notes stay on this page until you leave.');}
+  }catch(err){status('Storage refused: '+err.message);}
+  where();
+});
+$('export').addEventListener('click',function(){
+  if(!entries.length){status('Nothing to export yet.');return;}
+  var blob=new Blob([JSON.stringify({format:'ds-notebook-v1',exported:new Date().toISOString(),entries:entries},null,1)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');
+  a.href=url;a.download='notebook-'+localISO(new Date()).slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  status('Exported '+entries.length+' notes to a file. The file is plain text: anyone who opens it can read it.');
+});
+$('import-btn').addEventListener('click',function(){$('import-file').click();});
+$('import-file').addEventListener('change',function(e){
+  var file=e.target.files[0];if(!file)return;
+  if(file.size>2e6){status('Could not import: the file is over 2 MB.');e.target.value='';return;}
+  file.text().then(function(text){
+    var rows=parseFile(text),mode=(document.querySelector('input[name=imode]:checked')||{}).value;
+    if(mode==='replace'){entries=rows;status('Replaced with '+rows.length+' notes from the file.');}
+    else{var ids={};entries.forEach(function(r){ids[r.id]=1;});var added=rows.filter(function(r){return !ids[r.id];});entries=entries.concat(added);status('Added '+added.length+' notes'+(rows.length-added.length?' ('+(rows.length-added.length)+' already here, skipped)':'')+'.');}
+    save();render();
+  }).catch(function(err){status('Could not import: '+(err instanceof SyntaxError?'that file is not JSON':err.message)+'. Nothing changed.');}).then(function(){e.target.value='';});
+});
+$('wipe').addEventListener('click',function(){
+  if(!entries.length&&!(LS&&LS.getItem(K_DATA))){status('Nothing to delete.');return;}
+  $('wipe-q').textContent='Delete all '+entries.length+' notes'+(saving?', here and in this browser’s storage':'')+'? This can’t be undone. Export first if you want a copy.';
+  $('wipe-confirm').hidden=false;$('wipe-no').focus();
+});
+$('wipe-no').addEventListener('click',function(){$('wipe-confirm').hidden=true;$('wipe').focus();status('Nothing deleted.');});
+$('wipe-yes').addEventListener('click',function(){
+  entries=[];clearDraft();try{LS&&LS.removeItem(K_DATA);}catch(e){}
+  $('wipe-confirm').hidden=true;render();$('wipe').focus();status('Everything deleted.');
+});
+$('example').addEventListener('click',function(){
+  var today=localISO(new Date()).slice(0,10),day=function(n,hm){return addDays(today,-n)+'T'+hm;};
+  var ex=[
+   [6,'07:40','world','Smoke over Doi Suthep, AQI 160.','',['smoke']],
+   [6,'15:10','body','Hot flash, then cold hands. Stood in the 7-Eleven queue ten minutes first.','Queue or heat, can’t tell.',['heat','standing'],112,6],
+   [6,'21:00','mind','Couldn’t find the word for spoon for a minute.','',['fog']],
+   [5,'09:00','body','Slept 5 hours. Woke at 3 hot.','',['poor-sleep','heat'],null,4],
+   [5,'11:30','future','Expect a bad afternoon tomorrow.','',['hunch']],
+   [5,'18:20','body','Walked 4 km slow. Felt better than sitting.','Moving helps, again.',['walk'],96,2],
+   [4,'14:00','body','Dizzy on standing from the couch, grey edges.','',['standing','fog'],124,7],
+   [4,'14:30','world','Power cut, fan off, 34 degrees.','',['heat']],
+   [3,'10:15','mind','Six ideas before lunch, finished none. Good day.','',['ideas']],
+   [3,'16:00','body','Extra salt and water at noon. Calm afternoon.','Maybe the salt.',['salt'],88,1],
+   [2,'08:00','world','Rain all morning, cooler.','',['rain']],
+   [2,'13:00','body','Heart 118 lying down after lunch.','',['heat'],118,5],
+   [1,'19:00','future','Guess: smoke back by Friday.','Could seal this one.',['hunch','smoke']],
+   [0,'09:30','body','Good morning, steady.','',['salt'],84,1]
+  ].map(function(x){return {id:uid(),t:day(x[0],x[1]),stream:x[2],obs:x[3],interp:x[4],tags:x[5],hr:x[6]==null?null:x[6],rating:x[7]==null?null:x[7],example:true};});
+  entries=entries.concat(ex);save();render();status('Example week loaded: 14 invented entries, each marked "Example, invented".');
+});
+$('unexample').addEventListener('click',function(){var n=entries.length;entries=entries.filter(function(r){return !r.example;});save();render();$('example').focus();status('Removed '+(n-entries.length)+' example entries.');});
+
+// ---- start
+form.time.value=localISO(new Date());
+try{saving=!!(LS&&LS.getItem(K_ON)==='1');}catch(e){saving=false;}
+$('saving').checked=saving;
+if(saving){try{var raw=LS.getItem(K_DATA);if(raw)entries=parseFile(raw);}catch(e){status('The stored notes could not be read ('+e.message+'). They are still in storage; export is empty until fixed.');}}
+var had=loadDraft();streamUI();render();
+if(had)status('Your half-written entry is back.');
+})();
+</script>
+</body></html>

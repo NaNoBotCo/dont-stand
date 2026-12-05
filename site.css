@@ -1,0 +1,86 @@
+/* I Don't Stand for This — shared look. Temple wall: sage plaster, gold dots, cream and lacquer panels with kranok borders. */
+:root{--wall:#b8c096;--paper:#f6eedb;--ink:#2a1a24;--muted:#4f4048;--plum:#5b2f78;--red:#9a2a22;--green:#22584a;--gold:#e9b544;--gold2:#f6d77a;--lacquer:#191216;--lacquer2:#2a1f24;--star:#fff6e0;--line:#d8c69e;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;font-size:112.5%}html.big{font-size:137.5%}
+body{margin:0;color:var(--ink);font:1rem/1.7 var(--sans);background:radial-gradient(circle,#efd85a 0 2.2px,#fff4b066 3px,transparent 7px) 0 0/96px 118px,radial-gradient(circle,#efd85a 0 1.7px,#fff4b055 2.6px,transparent 6px) 48px 59px/96px 118px,radial-gradient(ellipse at 20% 30%,#c7cda6,transparent 60%),radial-gradient(ellipse at 80% 70%,#a7b083,transparent 55%),var(--wall);background-attachment:fixed}
+html.quiet body{background:var(--wall)}
+a{color:var(--plum);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+h1,h2,h3,p{margin:0}p+p{margin-top:1em}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.03em}
+h1{font-size:clamp(3rem,10vw,7rem);max-width:10ch}
+h2{font-size:clamp(2rem,5.5vw,3.6rem);max-width:18ch}
+h3{font-size:1.2rem;line-height:1.3}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+.skip{position:absolute;left:1rem;top:-9rem;background:#fff;color:#000;padding:.7rem;z-index:9}.skip:focus{top:1rem}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* panels on the wall, kranok flame border top and bottom */
+.section,.field,.dark,.hero-panel,.window,.sources{position:relative;width:min(1140px,calc(100% - 24px));margin:3.2rem auto;border-radius:3px;box-shadow:0 2px 0 #0002,0 14px 30px -18px #0007}
+.section::before,.field::before,.dark::before,.hero-panel::before,.window::before,.sources::before,
+.section::after,.field::after,.dark::after,.hero-panel::after,.window::after,.sources::after{content:"";position:absolute;left:0;right:0;height:30px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2222%22%20viewBox%3D%220%200%2036%2022%22%3E%3Cpath%20d%3D%22M2%2022C6%2016%204%2011%209%206%209%2012%2012%2013%2014%209%2015%2015%2018%2016%2018%2022Z%20M18%2022C18%2016%2021%2015%2022%209%2024%2013%2027%2012%2027%206%2032%2011%2030%2016%2034%2022Z%22%20fill%3D%22%23e9b544%22/%3E%3Cpath%20d%3D%22M7%2022C9%2018%209%2015%2011%2013%2012%2017%2015%2018%2015%2022Z%20M21%2022C21%2018%2024%2017%2025%2013%2027%2015%2027%2018%2029%2022Z%22%20fill%3D%22%23c8323a%22/%3E%3Crect%20y%3D%2220%22%20width%3D%2236%22%20height%3D%222%22%20fill%3D%22%23b8862a%22/%3E%3C/svg%3E") repeat-x 0 0/49px 30px;pointer-events:none}
+.section::before,.field::before,.dark::before,.hero-panel::before,.window::before,.sources::before{top:-29px}
+.section::after,.field::after,.dark::after,.hero-panel::after,.window::after,.sources::after{bottom:-29px;transform:scaleY(-1)}
+
+/* top bar: name home, quiet, bigger text */
+.mast{display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;padding:.8rem 0;color:var(--ink);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650}
+.mast a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.mast a:hover{text-decoration:underline}
+.mast .tools{display:flex;gap:.5rem}
+.mast button{background:var(--paper);color:var(--ink);border:1px solid #2a1a2444;padding:.35rem .8rem;min-height:44px;min-width:44px;letter-spacing:0;text-transform:none;font-size:.9rem;border-radius:2px}
+.mast button[aria-pressed=true]{background:var(--lacquer);color:var(--star)}
+
+.hero-panel{background:var(--lacquer);color:var(--star);padding:clamp(1.5rem,4vw,3rem) 0 2rem}
+.hero-panel .kicker{color:var(--gold)}.hero-panel em{color:var(--gold);font-weight:400}.hero-panel a{color:var(--gold2)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2.5rem;align-items:end}
+.intro{font-size:clamp(1.05rem,1.9vw,1.25rem);max-width:38ch}
+
+.section{background:var(--paper);padding:clamp(2.6rem,6vw,4.5rem) 0}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,6vw,4.5rem);align-items:start}
+.copy{max-width:62ch}.lede{font-size:1.2rem;line-height:1.6}
+.art{grid-column:1/-1;margin-top:1.4rem}.piece{margin-top:1.6rem}
+ani-doodle{border-radius:3px;overflow:hidden}ani-doodle canvas{cursor:pointer}
+.naga{max-width:420px;margin-top:1.2rem}
+.small,.note{font-size:.9rem;color:var(--muted)}
+.window{background:var(--lacquer);padding:1.2rem 0 1.4rem;color:var(--star);text-align:center}
+.window p{font:clamp(1.3rem,3vw,2rem)/1.25 var(--serif);max-width:30ch;margin:1rem auto 0}
+
+.field,.dark{background:var(--lacquer);color:var(--star);padding:clamp(3rem,7vw,5rem) 0}
+.field .kicker,.dark .kicker{color:var(--gold)}.field a,.dark a{color:var(--gold2)}
+.field .note,.dark .note,.quiet-text{color:#e2d6c6;font-size:.9rem}
+.quote{font:clamp(1.8rem,4.5vw,3rem)/1.15 var(--serif);color:var(--red);max-width:22ch}
+
+/* forms and instruments (vault, notebook, friction) */
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.lab-panel{border:1px solid #6b5a3a;background:var(--lacquer2);padding:clamp(1rem,3vw,1.5rem);min-width:0}
+.section .lab-panel{background:#efe4c8;border-color:var(--line)}
+.lab-panel label,.lab-panel legend{display:block;font-size:.95rem;margin:.9rem 0 .3rem}
+.lab-panel fieldset{border:0;padding:0;margin:0}
+.lab-panel input:not([type=radio]):not([type=checkbox]),.lab-panel select,.lab-panel textarea{width:100%;padding:.7rem;background:#fbf4e8;color:var(--ink);border:1px solid #b9a7ba;border-radius:0;font:inherit;min-height:48px}
+.lab-panel textarea{resize:vertical;min-height:90px}
+.lab-panel input[type=radio],.lab-panel input[type=checkbox]{width:1.3rem;height:1.3rem;vertical-align:middle;margin-right:.4rem}
+.btn,.field button,.lab-panel button{background:var(--gold);color:var(--lacquer);border:2px solid var(--gold);padding:.6rem 1rem;margin-top:.8rem;min-height:48px;font-weight:700;border-radius:2px}
+.btn.secondary,.field button.secondary,.lab-panel button.secondary{background:transparent;color:inherit;border-color:#b7a689}
+.btn.danger,.lab-panel button.danger{background:transparent;color:inherit;border-color:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.records{margin-top:1.5rem;overflow-wrap:anywhere}
+.fp{display:block;margin-top:.6rem;font-size:.8rem;word-break:break-all;color:var(--gold);line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid #6b5a3a55;vertical-align:top}
+
+/* the way on: a sentence, not a menu */
+.onward{width:min(1080px,calc(100% - 40px));margin:3rem auto 0;font:clamp(1.1rem,2.4vw,1.4rem)/1.5 var(--serif)}
+.onward a{color:var(--plum)}
+.sources{background:var(--paper);padding:2.5rem 0}.sources h2{font:700 1.1rem/1.3 var(--sans);letter-spacing:0;max-width:none;margin-bottom:.8rem}
+.sources li{margin:.4rem 0}
+.footer{color:var(--ink);font-size:.85rem;padding:1.5rem 0 2.5rem;font-weight:600}
+
+/* quiet mode: one flat wall, pictures still, decorations gone */
+html.quiet .decor{display:none}
+html.quiet *{animation:none!important;transition:none!important}
+html.quiet ani-doodle .ani-doodle-pause{display:none!important}
+
+@media(max-width:760px){.hero,.split,.lab-grid{grid-template-columns:1fr}.mast{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.mast .tools,.skip,.actions,ani-doodle,.decor{display:none}body,.field,.dark,.hero-panel,.window{background:#fff;color:#000}}
+ani-doodle .ani-doodle-pause{width:44px!important;height:44px!important}
+.footer a{display:inline-block;padding:.7rem 0;color:inherit}

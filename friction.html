@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Why the queue exists: a worksheet for taking apart a process you're stuck in, and what POTS taught me about endurance.">
+<meta name="theme-color" content="#1d1838"><title>Why the queue exists — I Don't Stand for This</title>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<style>
+.steps{list-style:none;padding:0;margin:1.5rem 0 0;counter-reset:q}
+.steps>li{counter-increment:q;border-top:1px solid #6b5a3a;padding:1.2rem 0}
+.steps>li h3::before{content:counter(q) ". ";color:var(--gold)}
+.burden-desc{margin:.3rem 0 .4rem;color:#e2d6c6;font-size:.95rem}
+.choices{display:flex;flex-wrap:wrap;gap:.4rem .6rem;margin:.2rem 0 .4rem}
+.choices label{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .7rem .2rem .45rem;border:1px solid #6b5a3a;background:var(--lacquer);margin:0;cursor:pointer}
+.choices label:has(input:checked){border-color:var(--gold);background:#3a2c1c}
+.choices input{accent-color:var(--gold)}
+.q-sub{font-size:.9rem;margin:.8rem 0 .2rem;font-weight:650}
+.sheet{background:var(--paper);color:var(--ink);padding:clamp(1rem,3vw,1.8rem);margin-top:1.5rem;white-space:pre-wrap;font:1rem/1.6 var(--sans);overflow-wrap:anywhere}
+.sheet h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin-bottom:.6rem}
+.sheet ul{margin:.3rem 0 1rem;padding-left:1.2rem;white-space:normal}
+.sheet .tag{font-weight:700}
+.example-note{font-size:.9rem;color:var(--gold);margin-top:.6rem}
+@media print{.mast,.onward,.footer,#friction-form,.actions,.copy-intro,.essay,.naga{display:none!important}.field{box-shadow:none}.field::before,.field::after{display:none}.sheet{padding:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast"><a href="./">NaN · I Don't Stand for This</a><span class="tools"><button type="button" id="quiet" aria-pressed="false">Quiet</button><button type="button" id="bigger" aria-pressed="false">A+</button></span></header>
+
+<main id="main">
+<section class="section essay" aria-labelledby="e-title"><div class="wrap split">
+<div><p class="kicker">Institutional friction</p><h1 id="e-title" style="font-size:clamp(2.4rem,7vw,4.6rem)">Endurance is a bad yardstick.</h1><div class="naga decor" data-art><ani-doodle piece="naga" state="n3p4"></ani-doodle></div></div>
+<div class="copy"><p class="lede">There's this weird habit of reading endurance as character. Standing at attention, sitting through the three-hour meeting, waiting in the line that snakes around the building, looking busy, all of it gets graded, and none of it tells you whether someone is smart or kind or any use at all.</p>
+<p>Living with POTS made me suspicious of any system that charges suffering at the door. Standing still is the one thing my body is worst at, and it's weirdly often the first thing a process asks of me. Take a number. Stand over there. Come back Tuesday, in person, with the same form you filled in last time. I don't want to win at those. I'd rather build better ones.</p>
+<p>POTS sharpened my eye for constraints nobody needed. Useful superpower. Didn't ask for it. Once you spot one you see them everywhere, like a word you just learned: the meeting that could have been three lines, the office that's open the two hours you're at work, the form that wants your address four times.</p>
+<p>So I want things to work from the couch, the bed, the train, a cheap phone. I want to stop anytime and come back where I left off. More than one way through. And flexibility for everyone, no diagnosis asked, because the person in the queue with a sleeping kid or a bad knee or a shift starting at six is having the same afternoon I am.</p>
+<p>I'm ambitious and aggressively noncompetitive. I want more ways to win, for more people.</p></div>
+</div></section>
+
+<section class="window" aria-label="Couch headquarters"><div class="wrap"><p>I want to kill the systems that stunt me. Preferably without getting off the couch.</p></div></section>
+
+<section class="section essay" aria-labelledby="q-title"><div class="wrap split">
+<div><p class="kicker">Couch HQ</p><h2 id="q-title">Why does the queue exist?</h2></div>
+<div class="copy"><p>By systems I mean needless processes, arbitrary barriers, rules that mistake compliance for competence, the queue that exists because nobody thought to delete it.</p>
+<p>You could put chairs in the queue. Chairs are nice. I'd sit in one. But I'd rather ask why there's a queue at all, what it's for, and whether the thing it's for could happen without anyone standing anywhere.</p>
+<p>I don't want a smaller life. I want a world with more routes through it, and I want to build tech that makes other people's worlds bigger too. Nobody should have to be exceptional first to earn being comfortable.</p></div>
+</div></section>
+
+<section class="field" id="instrument" aria-labelledby="i-title"><div class="wrap">
+<p class="kicker">Try it</p><h2 id="i-title">Take a process apart.</h2>
+<div class="copy copy-intro" style="margin-top:1rem"><p class="lede">Pick one process you're stuck in: a visa renewal, a clinic queue, the weekly meeting, a form. Say what it's for. Then go through the burdens it puts on you and ask, for each one, whether it actually serves that purpose or just came along for the ride.</p>
+<p class="note">You get a redesign sheet, not a score. Your answers stay in this browser tab, so a reload or a nap in the middle doesn't lose them. Take as long as you like.</p>
+<div class="actions"><button type="button" id="load-example" class="secondary">Load an example: renewing a visa in person</button></div></div>
+<noscript><p class="lede" style="margin-top:1rem">The worksheet needs JavaScript. The questions, in plain words: what is this process for? Does it make you wait, show up in person, fill in the same thing twice, fit a rigid schedule, answer live, compete, or switch between channels? For each one, does that serve the purpose, or was it inherited?</p></noscript>
+
+<form id="friction-form" class="lab-panel" style="margin-top:1.5rem" hidden>
+<ol class="steps" id="steps">
+<li><h3>The process</h3>
+<label for="proc">What's the process?</label><input id="proc" name="proc" maxlength="200" placeholder="e.g. renewing my driving licence">
+<label for="goal">What is it actually for? One line.</label><textarea id="goal" name="goal" maxlength="600" placeholder="e.g. confirm I can still drive safely, and that I am who I say I am"></textarea>
+</li>
+</ol>
+<div class="actions"><button type="submit">Make the sheet</button><button type="button" id="clear" class="danger">Clear everything</button></div>
+</form>
+<p id="status" role="status" class="note" style="margin-top:.8rem"></p>
+
+<div id="out" hidden>
+<div class="sheet" id="sheet" tabindex="-1" aria-labelledby="sheet-title"></div>
+<div class="actions"><button type="button" id="copy">Copy the sheet</button><button type="button" id="download" class="secondary">Download as .txt</button><button type="button" id="print" class="secondary">Print</button></div>
+</div>
+</div></section>
+
+<p class="onward">That's enough paperwork for one sitting. <a href="./">Back to the couch</a>, or see how <a href="attention.html">my attention moves between a few dozen projects at once</a>.</p>
+</main>
+<footer class="footer"><div class="wrap">NaN · I Don't Stand for This</div></footer>
+
+<script>
+(function(){
+'use strict';
+var BURDENS=[
+ {id:'wait',name:'Waiting',desc:'Lines, "please wait", "we\'ll call you", the number on the screen.',
+  moves:['Book a time instead of joining a line','Text or call people when it\'s their turn, so they can wait anywhere','Show the status of the case where people can check it','Process by mail or online; nobody waits in a room']},
+ {id:'presence',name:'Showing up in person',desc:'You, physically, at a counter, at a certain place.',
+  moves:['Do it remotely: video, phone or online','Let someone else go on your behalf (a proxy or agent)','Send the documents by mail or upload','Come in only for the one step that truly needs a body, like a fingerprint']},
+ {id:'admin',name:'Repeated paperwork',desc:'The same facts on more than one form, the same copies every time.',
+  moves:['Fill it in once and reuse it next time','Prefill from what they already have on file','Ask only what changed since last time','Accept one document for several purposes']},
+ {id:'schedule',name:'Rigid scheduling',desc:'Fixed hours, fixed days, one slot that fits nobody.',
+  moves:['Offer windows instead of one fixed slot','Self-serve: do it any hour, from anywhere','Open outside working hours','Let people move their own appointment without asking']},
+ {id:'sync',name:'Answering live',desc:'Calls, meetings, being there at the same moment as someone else.',
+  moves:['Put it in writing instead','Let people answer in their own time, within a window','Record or write up the meeting for anyone who can\'t be there','Set a deadline, not a time slot']},
+ {id:'compete',name:'Competing for it',desc:'First come first served, rankings, who stood longest, who shouted loudest.',
+  moves:['Decide by clear criteria instead of speed or stamina','Use a lottery where there truly isn\'t enough','Make enough for everyone who qualifies','Publish the criteria so people know where they stand']},
+ {id:'switch',name:'Switching contexts',desc:'Many offices, many channels, many logins, start again each time.',
+  moves:['Batch the steps into one visit or one form','Give it one channel and one point of contact','Pass the file along internally instead of making people carry it','Save the person\'s place when they step away']}
+];
+var AMOUNT=[['none','Not here'],['some','Some'],['lots','A lot']],SERVE=[['serves','Serves the purpose'],['inherited','Inherited'],['unsure','Not sure']];
+var EXAMPLE={proc:'Renewing a visa in person',goal:'Confirm I still qualify to stay and that I am who I say I am.',
+ b:{wait:['lots','inherited'],presence:['lots','inherited'],admin:['lots','inherited'],schedule:['some','inherited'],sync:['some','unsure'],compete:['some','inherited'],switch:['some','inherited']}};
+var KEY='ds-friction-v1',$=function(id){return document.getElementById(id);},form=$('friction-form'),steps=$('steps');
+var status=function(t){$('status').textContent=t;};
+form.hidden=false;
+function radios(name,opts,legend){var fs=document.createElement('fieldset');var lg=document.createElement('legend');lg.className='q-sub';lg.textContent=legend;fs.append(lg);var d=document.createElement('div');d.className='choices';opts.forEach(function(o){var l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name=name;i.value=o[0];l.append(i,document.createTextNode(o[1]));d.append(l);});fs.append(d);return fs;}
+BURDENS.forEach(function(b){var li=document.createElement('li'),fs=document.createElement('fieldset'),lg=document.createElement('legend'),h=document.createElement('h3'),p=document.createElement('p');
+ h.textContent=b.name;lg.append(h);fs.append(lg);p.className='burden-desc';p.textContent=b.desc;fs.append(p);
+ fs.append(radios(b.id+'-amt',AMOUNT,'Does this process have it?'));
+ var sv=radios(b.id+'-why',SERVE,'Does it serve the purpose?');sv.dataset.serve=b.id;fs.append(sv);
+ li.append(fs);steps.append(li);});
+function val(name){var c=form.querySelector('input[name="'+name+'"]:checked');return c?c.value:'';}
+function setVal(name,v){form.querySelectorAll('input[name="'+name+'"]').forEach(function(i){i.checked=i.value===v;});}
+function sync(){BURDENS.forEach(function(b){var none=val(b.id+'-amt')==='none';form.querySelector('[data-serve="'+b.id+'"]').disabled=none;});}
+function read(){var d={proc:form.proc.value,goal:form.goal.value,b:{}};BURDENS.forEach(function(b){d.b[b.id]=[val(b.id+'-amt'),val(b.id+'-why')];});return d;}
+function fill(d){form.proc.value=d.proc||'';form.goal.value=d.goal||'';BURDENS.forEach(function(b){var x=(d.b||{})[b.id]||['',''];setVal(b.id+'-amt',x[0]);setVal(b.id+'-why',x[1]);});sync();}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(read()));}catch(e){}}
+form.addEventListener('input',function(){sync();save();});form.addEventListener('change',function(){sync();save();});
+
+function sheetText(d){var L=[],name=d.proc.trim()||'This process';L.push('WHY THE QUEUE EXISTS — '+name);L.push('');L.push('What it is for: '+(d.goal.trim()||'(not written yet)'));L.push('');
+ var inh=[],srv=[],uns=[],none=[];BURDENS.forEach(function(b){var x=d.b[b.id];if(!x[0])return;if(x[0]==='none'){none.push(b);return;}var amt=x[0]==='lots'?'a lot':'some';(x[1]==='serves'?srv:x[1]==='inherited'?inh:uns).push({b:b,amt:amt});});
+ if(inh.length){L.push('INHERITED — redesign these');inh.forEach(function(r){L.push('* '+r.b.name+' ('+r.amt+')');r.b.moves.forEach(function(m){L.push('    - '+m);});});L.push('');}
+ if(uns.length){L.push('NOT SURE YET — ask who decided this, and why');uns.forEach(function(r){L.push('* '+r.b.name+' ('+r.amt+'). If it turns out to be inherited, try:');r.b.moves.slice(0,2).forEach(function(m){L.push('    - '+m);});});L.push('');}
+ if(srv.length){L.push('SERVES THE PURPOSE — make it lighter');srv.forEach(function(r){L.push('* '+r.b.name+' ('+r.amt+')');});L.push('');}
+ if(none.length){L.push('Not part of this one: '+none.map(function(b){return b.name.toLowerCase();}).join(', '));L.push('');}
+ if(!inh.length&&!uns.length&&!srv.length)L.push('No burdens marked yet.');
+ L.push('Chairs in the queue help. Asking why there is a queue helps more.');
+ return L.join('\n');}
+function render(text){var s=$('sheet');s.replaceChildren();var lines=text.split('\n'),ul=null;
+ lines.forEach(function(line,i){if(i===0){var h=document.createElement('h3');h.id='sheet-title';h.textContent=line;s.append(h);return;}
+  if(/^\* /.test(line)){if(!ul||ul.dataset.lvl!=='1'){ul=document.createElement('ul');ul.dataset.lvl='1';s.append(ul);}var li=document.createElement('li');li.textContent=line.slice(2);ul.append(li);return;}
+  if(/^    - /.test(line)){var last=ul&&ul.lastElementChild;if(!last)return;var sub=last.querySelector('ul');if(!sub){sub=document.createElement('ul');last.append(sub);}var l2=document.createElement('li');l2.textContent=line.slice(6);sub.append(l2);return;}
+  ul=null;if(!line)return;var p=document.createElement('p');if(/^(INHERITED|NOT SURE YET|SERVES THE PURPOSE)/.test(line)){var b=document.createElement('span');b.className='tag';b.textContent=line;p.append(b);}else p.textContent=line;s.append(p);});}
+var current='';
+function make(){var d=read();if(!d.goal.trim()){status('Write one line about what the process is for first. That line is the yardstick for everything else.');form.goal.focus();return false;}current=sheetText(d);render(current);$('out').hidden=false;$('sheet').focus();status('Sheet ready, below.');return true;}
+form.addEventListener('submit',function(e){e.preventDefault();make();});
+$('load-example').addEventListener('click',function(){fill(EXAMPLE);save();make();status('Example loaded: renewing a visa in person. Change anything, or clear it and try your own.');});
+$('clear').addEventListener('click',function(){if(!confirm('Clear the worksheet and the sheet?'))return;form.reset();sync();try{sessionStorage.removeItem(KEY);}catch(e){}$('out').hidden=true;current='';status('Cleared.');form.proc.focus();});
+$('copy').addEventListener('click',function(){if(!navigator.clipboard){status('Select the sheet and copy it.');return;}navigator.clipboard.writeText(current).then(function(){status('Sheet copied.');},function(){status('Select the sheet and copy it.');});});
+$('download').addEventListener('click',function(){var blob=new Blob([current+'\n'],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='why-the-queue-exists.txt';document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);status('Downloaded why-the-queue-exists.txt.');});
+$('print').addEventListener('click',function(){window.print();});
+try{var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');if(saved){fill(saved);status('Picked up where you left off.');}}catch(e){}
+sync();
+})();
+</script>
+<script type="module" src="art.mjs"></script>
+</body></html>
