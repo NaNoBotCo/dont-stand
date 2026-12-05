@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Seal a prediction before it happens, with odds, a date and a test. Open them all later and score them. It runs in your browser, with no server behind it.">
+<meta name="theme-color" content="#191216"><title>The prediction vault — I Don't Stand for This</title>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<style>
+.proves{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.4rem}
+.proves li{border-top:1px solid var(--line);padding-top:.7rem}
+.proves b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem}
+.chance{display:flex;gap:.8rem;align-items:center}.chance input[type=range]{flex:1;min-height:44px;accent-color:var(--gold)}
+.chance output{min-width:3.5ch;font:700 1.2rem var(--sans);color:var(--gold)}
+#sealed{list-style:none;padding:0}#sealed li{padding:1rem 0;border-top:1px solid #6b5a3a}
+#sealed p{margin:.2rem 0;white-space:pre-wrap}
+#sealed .tag{display:inline-block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid #b7a689;padding:.1rem .5rem;margin-right:.5rem}
+#sealed fieldset{border:0;padding:0;margin:.6rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:center}
+#sealed legend{font-size:.85rem;color:#e2d6c6;float:left;margin-right:.6rem}
+#sealed label{display:inline-flex;align-items:center;min-height:44px;gap:.35rem;cursor:pointer}
+#sealed input[type=radio]{width:1.2rem;height:1.2rem;accent-color:var(--gold)}
+.score{font:clamp(1.6rem,4vw,2.4rem)/1.2 var(--serif);color:var(--gold2)}
+.opt{display:flex;gap:.6rem;align-items:center;min-height:44px;margin-top:1rem}.opt input{width:1.3rem;height:1.3rem;accent-color:var(--gold)}
+@media(max-width:760px){.proves{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast"><a href="./">NaN · I Don't Stand for This</a><span class="tools"><button type="button" id="quiet" aria-pressed="false">Quiet</button><button type="button" id="bigger" aria-pressed="false">A+</button></span></header>
+
+<main id="main">
+<div data-art>
+<section class="section" id="vault" aria-labelledby="v-title"><div class="wrap split">
+<div><p class="kicker">Forecasts</p><h1 id="v-title" style="font-size:clamp(2.4rem,7vw,4.6rem)">The prediction vault.</h1><div class="naga"><ani-doodle piece="vault-urn"></ani-doodle></div></div>
+<div class="copy"><p class="lede">Before a thing happens I seal it: the words, how sure I am, a date, and a test for what counts as true.</p><p>A seal is a fingerprint, a hash, a long code that changes completely if one letter changes, so I can't sneak back later and fix my wording. (I would want to. That's the point.) Then when the date comes I open everything at once, the misses too, especially the misses, and the odds get scored.</p><p>My own seals live on my Mac, locked behind a passphrase. None are open yet, so there's no record to show you. When they open, they open together.</p></div>
+</div></section>
+
+<section class="section" aria-labelledby="p-title"><div class="wrap">
+<p class="kicker">Fine print, in plain words</p><h2 id="p-title">What a seal proves, and what it doesn't.</h2>
+<ul class="proves">
+<li><b>That the words didn't change.</b> Yes. Change a comma and the fingerprint no longer matches. That part is just math.</li>
+<li><b>When it was sealed.</b> Only as far as you trust the clock on the device. Anyone can set a clock. For a date nobody controls, put the fingerprint somewhere that stamps it: a post, an email to a friend, or <a href="https://opentimestamps.org/">OpenTimestamps</a>. You do that part yourself; this page sends nothing.</li>
+<li><b>That it stays secret.</b> Here, no. The saved file has your words in plain text. On my Mac the vault is encrypted with a passphrase, which is a different thing from a fingerprint.</li>
+<li><b>That nothing was left out.</b> Partly. Each seal is chained to the one before, so a seal pulled from the middle breaks the chain. But a chain can't prove there isn't a second vault. Publishing the latest fingerprint now and then is what closes that gap.</li>
+<li><b>That I was right.</b> That's a separate question, and it's the one the score below answers.</li>
+</ul>
+</div></section>
+
+<section class="field" id="ledger" aria-labelledby="l-title"><div class="wrap">
+<p class="kicker">Try it</p><h2 id="l-title">Seal one here.</h2>
+<p class="lede" style="max-width:56ch;margin-top:1rem">Same seal format as my vault, running in your browser.</p>
+<div class="lab-grid">
+<form class="lab-panel" id="seal-form" novalidate><h3>Seal a prediction</h3>
+<label for="text">Prediction</label><textarea id="text" name="text" required maxlength="2000"></textarea>
+<label for="chance">How sure are you?</label><div class="chance"><input type="range" id="chance" name="chance" min="1" max="99" step="1" value="70" aria-describedby="chance-out"><output id="chance-out" for="chance">70%</output></div>
+<label class="opt" style="margin-top:.2rem"><input type="checkbox" id="no-odds"> No odds on this one</label>
+<label for="deadline">By (date)</label><input id="deadline" name="deadline" type="date" required>
+<label for="test">It came true if</label><textarea id="test" name="test" required maxlength="2000"></textarea>
+<button type="submit">Seal it</button></form>
+<div class="lab-panel"><h3>Latest fingerprint</h3><p id="count" class="quiet-text" style="margin-top:.6rem">Nothing sealed yet.</p><code id="head" class="fp"></code>
+<div class="actions"><button type="button" id="copy" class="secondary" disabled>Copy fingerprint</button></div>
+<div class="actions"><button type="button" id="save">Save sealed file</button><button type="button" id="open-btn" class="secondary">Open sealed file</button><input type="file" id="open-file" accept=".json,application/json" hidden></div>
+<label class="opt"><input type="checkbox" id="store"> Store my seals in this browser</label>
+<p class="quiet-text" id="where">Right now your seals live only in this open page. Close it and they're gone unless you save the file.</p>
+<div class="actions"><button type="button" id="wipe" class="danger" hidden>Delete everything here</button></div>
+</div>
+</div>
+<p id="status" role="status" class="quiet-text" style="margin-top:.8rem"></p>
+<h3 style="margin-top:2rem">Your seals</h3>
+<p class="quiet-text">Open one when its date comes. Came true, didn't, or can't tell; unresolved is the default.</p>
+<ol id="sealed" class="records"></ol>
+<div id="scorebox" hidden><h3 style="margin-top:2rem">Score</h3><p class="score" id="score"></p><p class="quiet-text" id="score-note"></p></div>
+<noscript><p>Sealing needs JavaScript. The rest of this page reads fine without it.</p></noscript>
+<button type="button" data-anidoodle="seal" id="seal-art" hidden tabindex="-1">sealed</button>
+</div></section>
+</div>
+
+<p class="onward">From here: <a href="notebook.html">a notebook for noticing before predicting</a>, or <a href="./">back to the couch</a>.</p>
+</main>
+<footer class="footer"><div class="wrap">NaN · Chiang Mai · <a href="./">Home</a></div></footer>
+
+<script>
+// SHA3-512 (Keccak-f[1600]) and the ledger-v1 format of ledger.py, for the page.
+const sha3_512=(()=>{const RC=[1n,0x8082n,0x800000000000808an,0x8000000080008000n,0x808bn,0x80000001n,0x8000000080008081n,0x8000000000008009n,0x8an,0x88n,0x80008009n,0x8000000an,0x8000808bn,0x800000000000008bn,0x8000000000008089n,0x8000000000008003n,0x8000000000008002n,0x8000000000000080n,0x800an,0x800000008000000an,0x8000000080008081n,0x8000000000008080n,0x80000001n,0x8000000080008008n];const R=[0,1,62,28,27,36,44,6,55,20,3,10,43,25,39,41,45,15,21,8,18,2,61,56,14];const M=(1n<<64n)-1n;const rot=(x,n)=>n?((x<<BigInt(n))|(x>>BigInt(64-n)))&M:x;
+function f(s){for(let r=0;r<24;r++){const C=[0,1,2,3,4].map(x=>s[x]^s[x+5]^s[x+10]^s[x+15]^s[x+20]);for(let x=0;x<5;x++){const D=C[(x+4)%5]^rot(C[(x+1)%5],1);for(let y=0;y<25;y+=5)s[y+x]^=D;}const B=new Array(25);for(let x=0;x<5;x++)for(let y=0;y<5;y++)B[y+5*((2*x+3*y)%5)]=rot(s[x+5*y],R[x+5*y]);for(let y=0;y<25;y+=5)for(let x=0;x<5;x++)s[y+x]=B[y+x]^((~B[y+(x+1)%5])&M&B[y+(x+2)%5]);s[0]^=RC[r];}}
+return bytes=>{const rate=72,p=new Uint8Array(Math.floor(bytes.length/rate+1)*rate);p.set(bytes);p[bytes.length]^=6;p[p.length-1]^=0x80;const s=new Array(25).fill(0n);for(let o=0;o<p.length;o+=rate){for(let i=0;i<rate/8;i++){let v=0n;for(let b=7;b>=0;b--)v=(v<<8n)|BigInt(p[o+i*8+b]);s[i]^=v;}f(s);}let h='';for(let i=0;i<8;i++){let v=s[i];for(let b=0;b<8;b++){h+=Number(v&255n).toString(16).padStart(2,'0');v>>=8n;}}return h;};})();
+const L={enc:new TextEncoder(),ZERO:'00'.repeat(64),
+hex2b:h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16)),
+cat:(...a)=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let i=0;for(const x of a){o.set(x,i);i+=x.length;}return o;},
+canon(e){return L.enc.encode(JSON.stringify({deadline:e.deadline,test:e.test,text:e.text}));},
+commit(e){return sha3_512(L.cat(L.enc.encode('ledger-v1'),L.hex2b(e.salt),L.canon(e)));},
+head(prev,n,at,c){const nb=new Uint8Array(8);new DataView(nb.buffer).setBigUint64(0,BigInt(n));return sha3_512(L.cat(L.enc.encode('ledger-v1-head'),L.hex2b(prev),nb,L.enc.encode(at),L.hex2b(c)));},
+seal(rows,text,deadline,test,salt,at){const prev=rows.length?rows[rows.length-1].head:L.ZERO,n=rows.length+1;const e={text,deadline,test,salt};const c=L.commit(e);return{n,sealed_at:at,prev,commit:c,head:L.head(prev,n,at,c),text,deadline,test,salt};},
+verify(rows){let prev=L.ZERO;rows.forEach((r,i)=>{if(r.n!==i+1||r.prev!==prev||L.commit(r)!==r.commit||L.head(prev,r.n,r.sealed_at,r.commit)!==r.head)throw Error('entry '+(i+1)+' does not match');prev=r.head;});return prev;}};
+
+(()=>{'use strict';
+let rows=[];const KEY='ds-vault',DRAFT='ds-vault-draft';
+const $=id=>document.getElementById(id),status=t=>{$('status').textContent=t;};
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e;};
+const ls={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
+const ss={get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}},set(k,v){try{sessionStorage.setItem(k,v);}catch(e){}},del(k){try{sessionStorage.removeItem(k);}catch(e){}}};
+const today=()=>{const n=new Date();return new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
+$('deadline').min=today();
+const salt=()=>[...crypto.getRandomValues(new Uint8Array(64))].map(b=>b.toString(16).padStart(2,'0')).join('');
+// odds ride inside the sealed words, so they're fingerprinted with them and ledger.py still reads the file
+const ODDS=/\n\nChance: (\d{1,2})%$/;
+const split=t=>{const m=t.match(ODDS);return m?{words:t.slice(0,m.index),p:+m[1]/100}:{words:t,p:null};};
+const STATES={success:'Came true',failure:"Didn't",ambiguous:"Can't tell"};
+const storing=()=>$('store').checked;
+function persist(){if(storing()){if(!ls.set(KEY,JSON.stringify(rows)))status('This browser would not store them. Save the file instead.');}}
+function score(){const done=rows.map(r=>({p:split(r.text).p,s:r.outcome&&r.outcome.state})).filter(x=>x.p!==null&&(x.s==='success'||x.s==='failure'));
+ const box=$('scorebox');if(!done.length){box.hidden=true;return;}box.hidden=false;
+ const b=done.reduce((a,x)=>a+Math.pow(x.p-(x.s==='success'?1:0),2),0)/done.length;
+ const hits=done.filter(x=>x.s==='success').length,avgp=done.reduce((a,x)=>a+x.p,0)/done.length;
+ $('score').textContent='Brier '+b.toFixed(3)+' on '+done.length+(done.length===1?' prediction':' predictions');
+ $('score-note').textContent='0 is perfect, 0.25 is what always saying 50% gets you, 1 is perfectly wrong. You said '+Math.round(avgp*100)+'% on average and '+hits+' of '+done.length+' came true. Unresolved and can\'t-tell ones don\'t count.'+(done.length<10?' Under ten scored, this is mostly luck.':'');}
+function render(){const head=rows.length?rows[rows.length-1].head:'';$('count').textContent=rows.length?rows.length+' sealed.':'Nothing sealed yet.';$('head').textContent=head;$('copy').disabled=!head;$('wipe').hidden=!rows.length&&!ls.get(KEY);
+ const ol=$('sealed');ol.replaceChildren();
+ for(const r of [...rows].reverse()){const li=el('li'),{words,p}=split(r.text),st=r.outcome&&r.outcome.state;
+  const top=el('p');top.append(el('span','#'+r.n,'tag'),el('span',p===null?'no odds':Math.round(p*100)+'% sure','tag'),el('span',st?STATES[st]:'unresolved','tag'));
+  li.append(top,el('p',words),el('p','True if: '+r.test,'quiet-text'),el('p','By '+r.deadline+' · sealed '+r.sealed_at.replace('T',' ').replace('Z',' UTC')+' (this device’s clock) · '+r.head.slice(0,16)+'…','quiet-text'));
+  const fs=el('fieldset');fs.append(el('legend','Outcome'));
+  [['','Unresolved'],['success',STATES.success],['failure',STATES.failure],['ambiguous',STATES.ambiguous]].forEach(([v,lab])=>{const l=el('label'),i=el('input');i.type='radio';i.name='o'+r.n;i.value=v;i.checked=(st||'')===v;
+   i.addEventListener('change',()=>{if(v)r.outcome={state:v,on:today()};else delete r.outcome;persist();render();status('#'+r.n+': '+lab.toLowerCase()+'.');const n=document.querySelector('input[name="o'+r.n+'"][value="'+v+'"]');if(n)n.focus();});l.append(i,document.createTextNode(lab));fs.append(l);});
+  li.append(fs);ol.append(li);}
+ score();}
+// the draft survives a reload in this tab
+const form=$('seal-form');
+function saveDraft(){ss.set(DRAFT,JSON.stringify({text:form.text.value,test:form.test.value,deadline:form.deadline.value,chance:form.chance.value,noodds:$('no-odds').checked}));}
+function showChance(){$('chance-out').textContent=$('no-odds').checked?'—':form.chance.value+'%';form.chance.disabled=$('no-odds').checked;}
+form.addEventListener('input',()=>{showChance();saveDraft();});
+try{const d=JSON.parse(ss.get(DRAFT)||'null');if(d){form.text.value=d.text||'';form.test.value=d.test||'';form.deadline.value=d.deadline||'';form.chance.value=d.chance||70;$('no-odds').checked=!!d.noodds;}}catch(e){}
+showChance();
+form.addEventListener('submit',e=>{e.preventDefault();const text=form.text.value.trim(),test=form.test.value.trim(),d=form.deadline.value;
+ if(!text||!test||!/^\d{4}-\d{2}-\d{2}$/.test(d)){status('A prediction, a date and what counts as true.');(!text?form.text:!d?form.deadline:form.test).focus();return;}
+ if(ODDS.test(text)){status('Leave the odds to the slider.');return;}
+ const sealedText=$('no-odds').checked?text:text+'\n\nChance: '+form.chance.value+'%';
+ const at=new Date().toISOString().slice(0,19)+'Z';rows.push(L.seal(rows,sealedText,d,test,salt(),at));
+ form.reset();form.chance.value=70;showChance();ss.del(DRAFT);persist();render();$('seal-art').click();
+ status('Sealed #'+rows.length+'.'+(storing()?' Stored in this browser.':' Save the file for a copy.'));});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('head').textContent);status('Fingerprint copied.');}catch(e){status('Select the fingerprint and copy it.');}});
+$('save').addEventListener('click',()=>{if(!rows.length){status('Nothing sealed yet.');return;}const blob=new Blob([JSON.stringify(rows,null,1)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='vault-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Saved. Your words sit unlocked in the file.');});
+$('open-btn').addEventListener('click',()=>$('open-file').click());
+$('open-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5e6)throw Error('file too large');const data=JSON.parse(await file.text());
+ if(!Array.isArray(data)||!data.every(r=>r&&typeof r.text==='string'&&typeof r.test==='string'&&typeof r.salt==='string'&&/^[0-9a-f]+$/.test(r.salt)&&typeof r.sealed_at==='string'&&typeof r.deadline==='string'))throw Error('not a sealed file');
+ L.verify(data);data.forEach(r=>{if(r.outcome&&!STATES[r.outcome.state])delete r.outcome;});
+ if(rows.length&&!confirm('Replace the '+rows.length+' seals on this page with the '+data.length+' in the file?')){status('Nothing replaced.');return;}
+ rows=data;persist();render();status('Opened '+rows.length+'. Every seal matches its fingerprint.');}catch(err){status('Could not open: '+err.message);}finally{e.target.value='';}});
+$('store').addEventListener('change',()=>{if(storing()){ls.set(KEY+'-on','1');persist();$('where').textContent='Your seals are stored in this browser on this device, and nowhere else. The page has no server to send them to.';status('Storing them in this browser.');}
+ else{ls.del(KEY);ls.del(KEY+'-on');$('where').textContent='Right now your seals live only in this open page. Close it and they\'re gone unless you save the file.';status('Removed from this browser. They stay on this page until you close it.');}render();});
+$('wipe').addEventListener('click',()=>{if(!confirm('Delete every seal on this page and in this browser? This can\'t be undone. Save the file first if you want a copy.'))return;rows=[];ls.del(KEY);ls.del(KEY+'-on');ss.del(DRAFT);$('store').checked=false;$('store').dispatchEvent(new Event('change'));render();status('Deleted.');});
+if(ls.get(KEY+'-on')==='1'){$('store').checked=true;$('where').textContent='Your seals are stored in this browser on this device, and nowhere else. The page has no server to send them to.';try{const d=JSON.parse(ls.get(KEY)||'[]');L.verify(d);rows=d;}catch(e){status('The seals stored here no longer match their fingerprints, so they were not loaded.');}}
+render();})();
+</script>
+<script type="module" src="art.mjs"></script>
+</body></html>

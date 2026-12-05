@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ADHD as a machine with a lot of cores: a few dozen ideas alive at once, and a garden to play with them.">
+<meta name="theme-color" content="#191216"><title>Attention — I Don't Stand for This</title>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<script type="module" src="art.mjs"></script>
+<style>
+.plant{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;align-items:end;margin-top:1.2rem}
+.plant label{grid-column:1/-1;margin:0}
+.plant input{width:100%;padding:.7rem;background:#fbf4e8;color:var(--ink);border:1px solid #b9a7ba;font:inherit;min-height:48px}
+.plant .btn{margin-top:0}
+@media(max-width:560px){.plant{grid-template-columns:1fr 1fr}.plant input{grid-column:1/-1}}
+.beds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.4rem}
+.bed{border:1px solid #6b5a3a;background:var(--lacquer2);padding:1rem;min-width:0}
+.bed h3{font:400 1.25rem/1.2 var(--serif);color:#fff}.bed h3 small{font:.8rem var(--sans);color:#d9cdb9;margin-left:.4rem}
+.bed .what{font-size:.85rem;color:#d9cdb9;margin:.2rem 0 .6rem}
+.bed ul{list-style:none;margin:0;padding:0}
+.idea{border-top:1px solid #6b5a3a88;padding:.7rem 0}
+.idea b{display:block;font-weight:600;overflow-wrap:anywhere}
+.idea .from{display:block;font-size:.8rem;color:#d9cdb9}
+.idea .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.4rem}
+.idea select{padding:.4rem;min-height:44px;background:#fbf4e8;color:var(--ink);border:1px solid #b9a7ba;font:inherit;font-size:.9rem}
+.idea .pick{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;font-size:.9rem}
+.idea .pick input{width:1.3rem;height:1.3rem}
+.empty{font-size:.9rem;color:#b8ab98;font-style:italic}
+.garden-actions{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1.2rem}
+.garden-actions .btn{margin-top:0}
+.stay{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}.stay input{width:1.3rem;height:1.3rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast"><a href="./">NaN · I Don't Stand for This</a><span class="tools"><button type="button" id="quiet" aria-pressed="false">Quiet</button><button type="button" id="bigger" aria-pressed="false">A+</button></span></header>
+
+<main id="main">
+<section class="section" aria-labelledby="t-title"><div class="wrap split">
+<div><p class="kicker">Attention</p><h1 id="t-title" style="font-size:clamp(2.6rem,8vw,5.5rem)">A few dozen threads.</h1></div>
+<div class="copy"><p class="lede">I have ADHD, and people hear that and picture a broken clock, but mine runs more like a machine with a lot of cores and a scheduler with opinions.</p>
+<p>Right now I have a few dozen projects alive. Most of them are asleep. Some are steeping somewhere in the back. Two or three are lit. Every so often one of them finishes and floats off, and I watch it go like, huh, would you look at that.</p>
+<p>The sleeping ones aren't dead. They come back, usually arm in arm with some other thing I forgot I was doing, and the two of them turn out to have been one idea the whole time. That's my favourite part. I can't schedule it. I can only leave the door open.</p>
+<p>And POTS sets the clock on how long I'm upright, so everything I make gets built to be dropped mid-sentence and picked back up later, from the couch, right where I left it. Somewhere along the way that stopped being a workaround and turned into how I think.</p></div>
+</div></section>
+
+<section class="field" aria-labelledby="g-title"><div class="wrap">
+<p class="kicker">Play</p><h2 id="g-title">The garden.</h2>
+<p class="lede" style="max-width:52ch;margin-top:1rem">Plant something. Move it around. A few to start; they're made up.</p>
+<div class="piece" data-art><ani-doodle piece="garden" id="garden" state="idle"></ani-doodle></div>
+
+<div id="garden-ui" hidden>
+<form class="plant" id="plant">
+<label for="idea">An idea, a few words</label>
+<input id="idea" name="idea" maxlength="80" autocomplete="off">
+<button type="submit" class="btn">Plant it</button>
+<button type="button" class="btn secondary" id="seed">Surprise me</button>
+</form>
+<p id="garden-status" role="status" aria-live="polite" class="note" style="margin-top:.8rem"></p>
+<div class="beds" id="beds"></div>
+<div class="garden-actions">
+<button type="button" class="btn" id="combine" disabled>Combine the two picked</button>
+<label class="stay"><input type="checkbox" id="stay"> Save these on this device</label>
+<button type="button" class="btn danger" id="clear">Clear the garden</button>
+</div>
+<p class="note" style="margin-top:.8rem">Nothing leaves this page. Ticked, the garden sits in this browser's storage until you untick it or clear it.</p>
+</div>
+<noscript><p class="note">The garden needs JavaScript. The rest of the page reads fine without it.</p></noscript>
+</div></section>
+
+<p class="onward">That's enough gardening. Back to <a href="./">the couch</a>, or over to <a href="temple.html">the temple</a>, where I go looking for signals.</p>
+</main>
+<footer class="footer"><div class="wrap">NaN · Field notes · No reason to stand up.</div></footer>
+
+<script>
+(function(){
+'use strict';
+var KEY='ds-garden',STAYKEY='ds-garden-on',MAXA=3;
+var STATES=[['a','Lit','Over the couch. Three hooks.'],['i','Steeping','In jars under the bodhi tree.'],['d','Asleep','Drifting up high. Not gone.'],['r','Recombined','Two that turned out to be one.'],['c','Done','Off it floats.']];
+var NAME={};STATES.forEach(function(s){NAME[s[0]]=s[1];});
+var SEEDS=['a song about the rainy season','a map of every noodle stall on one street','a game you play lying down','a kite that measures the wind','a quilt from old t-shirts','a letter to my teenage self','a recipe that only uses green things','a bench at every bus stop','a font made of rivers','a board game about the monsoon','a lullaby for a houseplant','a walking tour of doors'];
+var $=function(id){return document.getElementById(id);};
+var store={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}};
+var ideas=[],nextId=1,stamp=0,stay=false,seedAt=0,last='';
+function add(name,st,from){var o={id:nextId++,name:name,s:st,t:++stamp};if(from)o.from=from;ideas.push(o);return o;}
+function starter(){ideas=[];nextId=1;stamp=0;add('a game you play lying down','a');add('a kite that measures the wind','a');add('a font made of rivers','i');add('a quilt from old t-shirts','d');add('a lullaby for a houseplant','d');add('a letter to my teenage self','c');}
+function valid(x){return Array.isArray(x)&&x.length<=200&&x.every(function(o){return o&&typeof o.name==='string'&&o.name.length<=200&&'aidcr'.indexOf(o.s)>=0&&o.s.length===1;});}
+function load(){stay=store.get(STAYKEY)==='1';if(stay){try{var x=JSON.parse(store.get(KEY)||'null');if(valid(x)){ideas=x.map(function(o,i){var n={id:i+1,name:o.name,s:o.s,t:i+1};if(typeof o.from==='string')n.from=o.from.slice(0,400);return n;});nextId=ideas.length+1;stamp=ideas.length;return;}}catch(e){}}starter();}
+function save(){if(stay)store.set(KEY,JSON.stringify(ideas.map(function(o){var x={name:o.name,s:o.s};if(o.from)x.from=o.from;return x;})));}
+function count(st){return ideas.filter(function(o){return o.s===st;}).length;}
+function say(t){$('garden-status').textContent=t;}
+function picture(ev){var g=$('garden');if(!g)return;var c={a:0,i:0,d:0,c:0,r:0};ideas.forEach(function(o){c[o.s]++;});var st='g:a'+c.a+',i'+c.i+',d'+c.d+',c'+c.c+',r'+c.r+(ev?',e='+ev:'');if(st===last)st+=',z';last=st;g.setAttribute('state',st);}
+function q(t){return '“'+t+'”';}
+// moving one to "lit" when three are lit already sends the longest-lit one to sleep
+function move(o,st){if(o.s===st)return;var msg;
+  if(st==='a'&&count('a')>=MAXA){var lit=ideas.filter(function(x){return x.s==='a';}).sort(function(a,b){return a.t-b.t;})[0];lit.s='d';lit.t=++stamp;o.s='a';o.t=++stamp;msg='Three were lit already, so '+q(lit.name)+' went to sleep. Nothing lost; wake it any time.';render();save();picture('n');say(msg);return;}
+  o.s=st;o.t=++stamp;msg=q(o.name)+(st==='a'?' is lit.':st==='i'?' is steeping.':st==='d'?' is asleep.':st==='c'?' is done. Off it floats.':' is recombined.');render();save();picture(st);say(msg);}
+function render(){var beds=$('beds');beds.replaceChildren();
+  STATES.forEach(function(S){var sec=document.createElement('section');sec.className='bed';sec.setAttribute('aria-labelledby','bed-'+S[0]);
+    var list=ideas.filter(function(o){return o.s===S[0];});
+    var h=document.createElement('h3');h.id='bed-'+S[0];h.textContent=S[1];var sm=document.createElement('small');sm.textContent=S[0]==='a'?list.length+' of '+MAXA:String(list.length);h.append(sm);
+    var w=document.createElement('p');w.className='what';w.textContent=S[2];sec.append(h,w);
+    var ul=document.createElement('ul');
+    if(!list.length){var e=document.createElement('li');e.className='empty';e.textContent='Nothing here.';ul.append(e);}
+    list.forEach(function(o){var li=document.createElement('li');li.className='idea';var b=document.createElement('b');b.textContent=o.name;li.append(b);
+      if(o.from){var f=document.createElement('span');f.className='from';f.textContent='from '+o.from;li.append(f);}
+      var row=document.createElement('div');row.className='row';
+      var sel=document.createElement('select');sel.setAttribute('aria-label','Where '+q(o.name)+' goes');
+      STATES.forEach(function(T){var op=document.createElement('option');op.value=T[0];op.textContent=T[1];if(T[0]===o.s)op.selected=true;sel.append(op);});
+      sel.addEventListener('change',function(){var id=o.id;move(o,sel.value);var again=document.querySelector('select[data-id="'+id+'"]');if(again)again.focus();});sel.dataset.id=o.id;
+      var pk=document.createElement('label');pk.className='pick';var cb=document.createElement('input');cb.type='checkbox';cb.dataset.id=o.id;cb.addEventListener('change',picks);pk.append(cb,document.createTextNode(' pick'));
+      pk.setAttribute('title','Pick two to combine');cb.setAttribute('aria-label','Pick '+q(o.name)+' to combine');
+      row.append(sel,pk);li.append(row);ul.append(li);});
+    sec.append(ul);beds.append(sec);});
+  picks();}
+function picked(){return Array.prototype.map.call(document.querySelectorAll('#beds .pick input:checked'),function(c){return +c.dataset.id;});}
+function picks(){var n=picked().length;$('combine').disabled=n!==2;$('combine').textContent=n===2?'Combine the two picked':n>2?'Pick just two':'Combine the two picked';}
+$('plant').addEventListener('submit',function(e){e.preventDefault();var v=$('idea').value.replace(/\s+/g,' ').trim();if(!v){say('Type a few words first, or try Surprise me.');$('idea').focus();return;}if(ideas.length>=200){say('The garden is full. Clear something first.');return;}add(v.slice(0,80),'i');$('idea').value='';render();save();picture('i');say(q(v)+' is planted. It goes in a jar to steep.');});
+$('seed').addEventListener('click',function(){var have={};ideas.forEach(function(o){have[o.name]=1;});var pool=SEEDS.filter(function(s){return !have[s];});if(!pool.length)pool=SEEDS;var s=pool[(seedAt++*7+ideas.length*3)%pool.length];$('idea').value=s;$('idea').focus();say('How about '+q(s)+'? Plant it if you like it.');});
+$('combine').addEventListener('click',function(){var ids=picked();if(ids.length!==2)return;var A=ideas.filter(function(o){return o.id===ids[0];})[0],B=ideas.filter(function(o){return o.id===ids[1];})[0];if(!A||!B)return;
+  ideas=ideas.filter(function(o){return o!==A&&o!==B;});var n=add(A.name+' + '+B.name,'r',A.name+' and '+B.name);n.name=(A.name+' × '+B.name).slice(0,200);render();save();picture('r');say(q(A.name)+' and '+q(B.name)+' turned out to be one thing. It’s on the pond.');});
+$('stay').addEventListener('change',function(e){stay=e.target.checked;if(stay){store.set(STAYKEY,'1');save();say('Saved on this device. Untick to forget it here.');}else{store.set(STAYKEY,null);store.set(KEY,null);say('Forgotten on this device. It lasts until you leave the page.');}});
+$('clear').addEventListener('click',function(){ideas=[];store.set(KEY,stay?'[]':null);render();picture('x');say('Cleared. An empty garden.');$('idea').focus();});
+load();$('stay').checked=stay;$('garden-ui').hidden=false;render();
+var ready=function(){picture('');};if(window.customElements)customElements.whenDefined('ani-doodle').then(function(){setTimeout(ready,0);});ready();
+})();
+</script>
+</body></html>

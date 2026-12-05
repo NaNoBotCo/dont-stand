@@ -1,0 +1,44 @@
+I DON'T STAND FOR THIS — how the site is put together (5 Dec 2026)
+
+PAGES
+  index.html      the 30-second visit: who, why the couch, six rooms in prose, three projects
+  body.html       gravity, lying/standing/walking, vasomotor anarchy, the ECG watch, sources
+  attention.html  ADHD as a garden of ideas in five states (playable)
+  temple.html     wats, amulets, signals, black swans, the four cages
+  vault.html      seal predictions with odds; outcomes; Brier score; what a seal proves
+  notebook.html   Somatic Archaeology: body / world / mind / future on one clock
+  friction.html   endurance essay + take-a-process-apart worksheet
+
+SHARED
+  site.css   temple-wall look, panels, forms, quiet mode
+  site.js    A+ bigger text, Quiet (stops every picture, hides decorations, remembered
+             across pages), taps and Enter/Space on every picture
+  art.mjs    the anidoodle pictures, built from ../dont-stand-art
+
+DECISIONS
+  - Rooms are linked from sentences on the home page, not a menu or grid.
+  - Portfolio cut to effpots, ARUN, Wichaa, plus one link to the full index.
+  - Vault odds are sealed inside the words ("Chance: 70%" on the last line), so they
+    are fingerprinted with the prediction and ledger.py still verifies the file.
+    Outcomes (came true / didn't / can't tell) are added after, outside the seal.
+  - Removed: the quantum-computer claim, "anyone with Python can check" (the checker
+    isn't public). Added: what a seal proves and doesn't (words, clock, secrecy,
+    completeness, being right).
+  - Pictures with numbers or an ECG strip say they are drawings, not recordings.
+  - Storage: notebook, vault and garden store nothing until the visitor ticks the box;
+    then localStorage in that browser only. Half-typed drafts survive a reload in the tab.
+    No network calls on any page.
+
+TESTS (5 Dec, headless Chromium, 1280 and 375 wide)
+  every page: no console errors, no requests off the site, no sideways scroll,
+    one h1, every picture labelled, Quiet pauses every picture (also after scrolling)
+  no JavaScript: every page still shows its writing
+  vault: empty form refused; draft back after reload; Brier 0.065 on (80% hit, 30% miss)
+    checked by hand; unscored ones left out; stored seals back after reload; delete
+    clears page and browser; bad file and one-letter-tampered file refused; saved file
+    passes ledger.py verify (odds, Thai text and outcome field included)
+  notebook: 30 of 30 browser checks (entries, saving on/off, export/delete/import,
+    bad imports refused, patterns, example week, keyboard, 375 wide)
+  friction: sheet, copy (717 chars), .txt download, example, reload mid-way, keyboard
+
+Tools: ../dont-stand-art/tools/qa-site.mjs and qa-vault.mjs (BASE=<local server>).
