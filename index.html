@@ -5,12 +5,13 @@
 <meta name="description" content="Field notes on POTS, menopause, temples, forecasts and working lying down.">
 <meta name="theme-color" content="#1d1838"><title>I Don't Stand for This — NaN</title>
 <style>
-:root{--paper:#f7efe0;--ink:#1f1a2b;--muted:#4a4358;--plum:#5b2f78;--green:#22584a;--rust:#9a3426;--line:#c9b99c;--night:#1d1838;--night2:#2a2350;--gold:#f3c77a;--star:#fff6e0;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+:root{--wall:#b8c096;--wall2:#a9b386;--paper:#f6eedb;--ink:#2a1a24;--muted:#4f4048;--plum:#5b2f78;--red:#9a2a22;--green:#22584a;--gold:#e9b544;--gold2:#f6d77a;--lacquer:#191216;--lacquer2:#2a1f24;--star:#fff6e0;--line:#d8c69e;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;font-size:112.5%}html.big{font-size:137.5%}
-body{margin:0;color:var(--ink);font:1rem/1.7 var(--sans);background:var(--night)}
+/* the temple wall: sage plaster, gold dots with a soft halo, like a mural */
+body{margin:0;color:var(--ink);font:1rem/1.7 var(--sans);background:radial-gradient(circle,#efd85a 0 2.2px,#fff4b066 3px,transparent 7px) 0 0/96px 118px,radial-gradient(circle,#efd85a 0 1.7px,#fff4b055 2.6px,transparent 6px) 48px 59px/96px 118px,radial-gradient(ellipse at 20% 30%,#c7cda6,transparent 60%),radial-gradient(ellipse at 80% 70%,#a7b083,transparent 55%),var(--wall);background-attachment:fixed}
 a{color:var(--plum);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 h1,h2,h3,p{margin:0}p+p{margin-top:1em}
 h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.03em}
 h1{font-size:clamp(3.2rem,10vw,7.5rem);max-width:10ch}
@@ -18,177 +19,158 @@ h2{font-size:clamp(2.1rem,5.5vw,4rem);max-width:16ch}
 h3{font-size:1.2rem;line-height:1.3}
 .wrap{width:min(1080px,calc(100% - 40px));margin:auto}
 .skip{position:absolute;left:1rem;top:-9rem;background:#fff;color:#000;padding:.7rem;z-index:9}.skip:focus{top:1rem}
-.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--green);margin-bottom:1rem}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:1rem}
 
-/* the sky stays put; the page slides over it */
-.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 20%,#3b2f6e,var(--night) 60%)}
-.sky svg{width:100%;height:100%;display:block}
-.tw{animation:tw 4s ease-in-out infinite}.tw:nth-child(3n){animation-delay:1.3s}.tw:nth-child(4n){animation-delay:2.6s}
-@keyframes tw{50%{opacity:.25}}
-.window{min-height:46vh;display:grid;place-items:center;text-align:center;color:var(--star);padding:3rem 1rem}
-.window p{font:clamp(1.6rem,4vw,2.8rem)/1.2 var(--serif);max-width:22ch;text-shadow:0 2px 12px #000a}
+/* every section is a panel on the wall, with a kranok flame border top and bottom */
+.panel,.section,.atlas,.field,.dark,.hero-panel,.window,.sources{position:relative;width:min(1140px,calc(100% - 24px));margin:3.2rem auto;border-radius:3px;box-shadow:0 2px 0 #0002,0 14px 30px -18px #0007}
+.panel::before,.section::before,.atlas::before,.field::before,.dark::before,.hero-panel::before,.window::before,.sources::before,
+.panel::after,.section::after,.atlas::after,.field::after,.dark::after,.hero-panel::after,.window::after,.sources::after{content:"";position:absolute;left:0;right:0;height:30px;background-size:49px 30px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2222%22%20viewBox%3D%220%200%2036%2022%22%3E%3Cpath%20d%3D%22M2%2022C6%2016%204%2011%209%206%209%2012%2012%2013%2014%209%2015%2015%2018%2016%2018%2022Z%20M18%2022C18%2016%2021%2015%2022%209%2024%2013%2027%2012%2027%206%2032%2011%2030%2016%2034%2022Z%22%20fill%3D%22%23e9b544%22/%3E%3Cpath%20d%3D%22M7%2022C9%2018%209%2015%2011%2013%2012%2017%2015%2018%2015%2022Z%20M21%2022C21%2018%2024%2017%2025%2013%2027%2015%2027%2018%2029%2022Z%22%20fill%3D%22%23c8323a%22/%3E%3Crect%20y%3D%2220%22%20width%3D%2236%22%20height%3D%222%22%20fill%3D%22%23b8862a%22/%3E%3C/svg%3E") repeat-x 0 0/49px 30px;pointer-events:none}
+.panel::before,.section::before,.atlas::before,.field::before,.dark::before,.hero-panel::before,.window::before,.sources::before{top:-29px}
+.panel::after,.section::after,.atlas::after,.field::after,.dark::after,.hero-panel::after,.window::after,.sources::after{bottom:-29px;transform:scaleY(-1)}
 
-.mast{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;color:var(--star);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;color:var(--ink);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650}
 .mast a{color:inherit}.mast nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
-#bigger{background:transparent;color:var(--star);border:1px solid #ffffff66;padding:.35rem .7rem;min-height:44px;min-width:44px;letter-spacing:0;text-transform:none}
-.hero{min-height:88vh;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:end;padding:3rem 0 2.5rem;color:var(--star)}
-.figure{grid-column:1/-1;width:min(560px,100%);justify-self:center;display:block;margin-top:1rem}
+#bigger{background:var(--paper);color:var(--ink);border:1px solid #2a1a2444;padding:.35rem .7rem;min-height:44px;min-width:44px;letter-spacing:0;text-transform:none}
+.hero-panel{background:var(--lacquer);color:var(--star);padding:clamp(1.5rem,4vw,3rem) 0 2rem}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:end}
 .hero .kicker{color:var(--gold)}.hero em{color:var(--gold);font-weight:400}
-.intro{font-size:clamp(1.15rem,2vw,1.4rem);max-width:30ch}.byline{margin-top:1.3rem;font-size:.9rem;color:#e6dcf0}
+.intro{font-size:clamp(1.1rem,1.9vw,1.3rem);max-width:34ch}.byline{margin-top:1.3rem;font-size:.9rem;color:#e6dcf0}
 
-.atlas{background:#1d1838ee;color:var(--star);padding:2.5rem 0}
+.atlas{background:var(--lacquer);color:var(--star);padding:2.5rem 0}
 .atlas .kicker{color:var(--gold)}
-.atlas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#6d5f86;border:1px solid #6d5f86;margin-top:1.4rem}
-.portal{background:var(--night);display:block;padding:1.1rem;text-decoration:none;min-height:120px;color:var(--star)}
-.portal:hover,.portal:focus-visible{background:var(--night2)}
+.atlas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#6b5a3a;border:1px solid #6b5a3a;margin-top:1.4rem}
+.portal{background:var(--lacquer);display:block;padding:1.1rem;text-decoration:none;min-height:120px;color:var(--star)}
+.portal:hover,.portal:focus-visible{background:var(--lacquer2)}
 .portal b{display:block;font:1.4rem/1.15 var(--serif);color:#fff;margin:.35rem 0}
-.portal small{color:#e2d6ec;font-size:.9rem}.sigil{font-size:1.4rem;color:var(--gold)}
+.portal small{color:#eadfcf;font-size:.9rem}.sigil{font-size:1.4rem;color:var(--gold)}
 
-.section{background:var(--paper);padding:clamp(3rem,7vw,5.5rem) 0;border-bottom:1px solid var(--line)}
+.section{background:var(--paper);padding:clamp(2.6rem,6vw,4.5rem) 0}
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,6vw,4.5rem);align-items:start}
-.copy{max-width:58ch}.lede{font-size:1.25rem;line-height:1.55}
-.marginal{border-left:4px solid var(--plum);padding:.8rem 1rem;background:#ecdff0;margin-top:1.4rem;color:#2e2140}
-
+.copy{max-width:60ch}.lede{font-size:1.2rem;line-height:1.6}
+.marginal{border-left:4px solid var(--red);padding:.8rem 1rem;background:#efe2c4;margin-top:1.4rem;color:#2e2140}
 .cross{margin-top:1.5rem!important;font-size:.95rem}.cross a{margin-right:1.2em;display:inline-block;padding:.3rem 0}
-.art{grid-column:1/-1;margin-top:1rem}.art ani-doodle{border-radius:6px;overflow:hidden}
-.art-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.art-controls button{font:inherit;min-height:48px;padding:.5rem 1.1rem;background:var(--gold);color:var(--ink);border:0;border-radius:999px;cursor:pointer}
+
+/* moving pictures and their buttons */
+.art{grid-column:1/-1;margin-top:1.4rem}.art ani-doodle,.piece ani-doodle{border-radius:3px;overflow:hidden}
+.piece{margin-top:1.6rem}
+.art-controls{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.art-controls button{font:inherit;font-size:.95rem;min-height:46px;padding:.45rem 1rem;background:var(--gold);color:var(--ink);border:0;border-radius:999px;cursor:pointer;box-shadow:0 2px 0 #8a5a1a}
+.art-controls button:active{transform:translateY(2px);box-shadow:none}
+.art-controls button[aria-pressed=true]{background:var(--red);color:#fff}
+.birdcall{margin-top:.6rem}.birdcall summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--gold);font-weight:650}
 .art-now{color:var(--star);margin:.6rem 0 0;font-size:.95rem}
+.hint{font-size:.88rem;color:var(--muted);margin-top:.5rem}.hero-panel .hint,.dark .hint,.field .hint{color:#d9cdb9}
 .naga{max-width:420px;margin-top:1.2rem}
-.rune{width:100%;max-height:190px;display:block;margin-top:1.4rem}
 .small{font-size:.9rem;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ani-doodle canvas{cursor:pointer}
 
-.instrument{margin-top:2rem;border:1px solid var(--line);background:#fffaf0;padding:clamp(1rem,3vw,2rem)}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1.4rem}
-.controls button{border:2px solid var(--green);background:transparent;color:var(--ink);padding:.8rem .4rem;min-height:56px;font-weight:650}
-.controls button[aria-pressed=true]{background:var(--green);color:#fff}
-.vizgrid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
-.diagram{width:100%;background:#e7ede2;display:block;max-height:300px;border:1px solid #c4cfc0}
-.state{display:none}.state.on{display:block}
-.state-title{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.1;margin:.3rem 0 .8rem}
-.tag{color:var(--green);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.window{background:var(--lacquer);padding:1.2rem 0 1.4rem;color:var(--star);text-align:center}
+.window p{font:clamp(1.3rem,3vw,2rem)/1.25 var(--serif);max-width:30ch;margin:1rem auto 0}
+.window .hint{font:.88rem/1.5 var(--sans);color:#d9cdb9;max-width:none;margin:.5rem auto 0}
 
-.field,.dark{background:var(--night);color:var(--star);padding:clamp(3rem,7vw,5rem) 0}
-.field .kicker,.dark .kicker{color:var(--gold)}.field a,.dark a{color:var(--gold)}
-.quiet{font-size:.9rem;color:#e2d6ec}
+.field,.dark{background:var(--lacquer);color:var(--star);padding:clamp(3rem,7vw,5rem) 0}
+.field .kicker,.dark .kicker{color:var(--gold)}.field a,.dark a{color:var(--gold2)}
+.quiet{font-size:.9rem;color:#e2d6c6}
 .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
-.lab-panel{border:1px solid #7d6f96;background:var(--night2);padding:clamp(1rem,3vw,1.5rem);min-width:0}
+.lab-panel{border:1px solid #6b5a3a;background:var(--lacquer2);padding:clamp(1rem,3vw,1.5rem);min-width:0}
 .lab-panel label{display:block;font-size:.95rem;margin:.9rem 0 .3rem}
-.lab-panel input,.lab-panel select,.lab-panel textarea,.record select,.record input{width:100%;padding:.7rem;background:#fbf4e8;color:var(--ink);border:1px solid #b9a7ba;border-radius:0;font:inherit;min-height:48px}
+.lab-panel input,.lab-panel select,.lab-panel textarea{width:100%;padding:.7rem;background:#fbf4e8;color:var(--ink);border:1px solid #b9a7ba;border-radius:0;font:inherit;min-height:48px}
 .lab-panel textarea{resize:vertical;min-height:90px}
-.field button{background:var(--gold);color:var(--night);border:2px solid var(--gold);padding:.7rem 1rem;margin-top:.8rem;min-height:48px;font-weight:700}
-.field button.secondary{background:transparent;color:var(--star);border-color:#b7a6c9}
-.meter{border:1px solid #7d6f96;padding:1rem;margin-top:1rem}.meter strong{font-size:1.6rem;color:var(--gold)}
+.field button{background:var(--gold);color:var(--lacquer);border:2px solid var(--gold);padding:.7rem 1rem;margin-top:.8rem;min-height:48px;font-weight:700}
+.field button.secondary{background:transparent;color:var(--star);border-color:#b7a689}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem}
-.records{margin-top:1.5rem;overflow-wrap:anywhere}.record{padding:1rem 0;border-top:1px solid #6d5f86}
-.record p{margin:.25rem 0;white-space:pre-wrap}.record input{margin-top:.5rem}
+.records{margin-top:1.5rem;overflow-wrap:anywhere}
 
-.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#6d5f86;border:1px solid #6d5f86;margin-top:2rem}
-.rule{background:var(--night);padding:1.3rem}.rule .num{color:var(--gold);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#6b5a3a;border:1px solid #6b5a3a;margin-top:2rem}
+.rule{background:var(--lacquer);padding:1.3rem}.rule .num{color:var(--gold);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
 .rule h3{margin-top:.5rem;font-family:var(--serif);font-weight:400;font-size:1.35rem}
-.quote{font:clamp(2rem,4.5vw,3.6rem)/1.15 var(--serif);color:var(--plum);max-width:20ch}
+.quote{font:clamp(2rem,4.5vw,3.4rem)/1.15 var(--serif);color:var(--red);max-width:20ch}
 .sources{background:var(--paper);padding:2.5rem 0}.sources h2{font:700 1.1rem/1.3 var(--sans);letter-spacing:0;max-width:none;margin-bottom:.8rem}
 .sources li{margin:.4rem 0}
-.footer{background:var(--night);color:#e2d6ec;font-size:.85rem;padding:1.5rem 0 2.5rem}
+.footer{color:var(--ink);font-size:.85rem;padding:1.5rem 0 2.5rem;font-weight:600}
 
-@media(max-width:760px){.hero,.split,.vizgrid,.lab-grid{grid-template-columns:1fr}.hero{min-height:80vh}.atlas-grid,.rules{grid-template-columns:1fr 1fr}.controls button{font-size:.9rem}.mast{flex-direction:column;align-items:flex-start}}
+@media(max-width:760px){.hero,.split,.lab-grid{grid-template-columns:1fr}.atlas-grid,.rules{grid-template-columns:1fr 1fr}.mast{flex-direction:column;align-items:flex-start}}
 @media(max-width:420px){.atlas-grid,.rules{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tw{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .links{padding-left:1.2rem;margin:1rem 0 0}.links li{margin:.45rem 0}
 .rlink{margin-top:.7rem;font-size:.92rem}.fp{display:block;margin-top:.6rem;font-size:.8rem;word-break:break-all;color:var(--gold);line-height:1.5}
-.built{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#6d5f86;border:1px solid #6d5f86}
-.built a{display:block;background:var(--night);padding:1rem;height:100%;text-decoration:none;color:var(--star)}.built a:hover,.built a:focus-visible{background:var(--night2)}
-.built b{display:block;font:1.15rem/1.2 var(--serif);color:#fff}.built small{color:#e2d6ec;font-size:.85rem}
-#sealed{padding-left:1.4rem}#sealed li{padding:1rem 0;border-top:1px solid #6d5f86}#sealed p{margin:.2rem 0;white-space:pre-wrap}
+.built{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#6b5a3a;border:1px solid #6b5a3a}
+.built a{display:block;background:var(--lacquer);padding:1rem;height:100%;text-decoration:none;color:var(--star)}.built a:hover,.built a:focus-visible{background:var(--lacquer2)}
+.built b{display:block;font:1.15rem/1.2 var(--serif);color:#fff}.built small{color:#eadfcf;font-size:.85rem}
+#sealed{padding-left:1.4rem}#sealed li{padding:1rem 0;border-top:1px solid #6b5a3a}#sealed p{margin:.2rem 0;white-space:pre-wrap}
 @media(max-width:760px){.built{grid-template-columns:1fr 1fr}}
-@media print{.sky,.mast nav,.controls,.skip,.window,.atlas,.actions,.lab-panel{display:none}body,.field,.dark,.hero,.footer{background:#fff;color:#000}.state{display:block!important}}
+@media print{.mast nav,.art-controls,.skip,.atlas,.actions,.lab-panel,ani-doodle{display:none}body,.field,.dark,.hero-panel,.window{background:#fff;color:#000}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="sky" aria-hidden="true">
-<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
-<g fill="#fff6e0">
-<circle class="tw" cx="80" cy="90" r="1.6"/><circle class="tw" cx="210" cy="40" r="1.2"/><circle class="tw" cx="330" cy="150" r="1.8"/><circle class="tw" cx="470" cy="70" r="1.1"/><circle class="tw" cx="560" cy="210" r="1.5"/><circle class="tw" cx="690" cy="60" r="1.9"/><circle class="tw" cx="800" cy="180" r="1.2"/><circle class="tw" cx="930" cy="90" r="1.6"/><circle class="tw" cx="1060" cy="40" r="1.3"/><circle class="tw" cx="1150" cy="170" r="1.7"/><circle class="tw" cx="120" cy="300" r="1.2"/><circle class="tw" cx="260" cy="380" r="1.5"/><circle class="tw" cx="420" cy="290" r="1.1"/><circle class="tw" cx="1010" cy="300" r="1.4"/><circle class="tw" cx="1120" cy="420" r="1.2"/><circle class="tw" cx="60" cy="520" r="1.5"/><circle class="tw" cx="190" cy="610" r="1.1"/><circle class="tw" cx="1170" cy="600" r="1.6"/><circle class="tw" cx="1040" cy="700" r="1.2"/><circle class="tw" cx="380" cy="720" r="1.4"/>
-</g>
-<path d="M745 110a46 46 0 1 0 34 78a39 39 0 1 1 -34 -78z" fill="#f3c77a" opacity=".5"/>
-<path d="M0 788 Q300 778 600 786 T1200 782 V800 H0Z" fill="#14112a"/>
-</svg>
-</div>
 
-<header class="wrap mast"><span>NaN · Field notes</span><nav aria-label="Sections"><a href="#atlas">Wander</a><a href="#vault">Vault</a><a href="#built">Built</a><a href="#design">Design</a><a href="#sources">Sources</a><button type="button" id="bigger" aria-pressed="false">A+ <span class="small" style="color:inherit">Bigger text</span></button></nav></header>
+
+<header class="wrap mast"><span>NaN · Field notes</span><button type="button" id="bigger" aria-pressed="false">A+ <span class="small" style="color:inherit">Bigger text</span></button></header>
 
 <main id="main">
-<section class="wrap hero" aria-labelledby="hero-title">
+<section class="hero-panel" aria-labelledby="hero-title"><div class="wrap hero">
 <div><p class="kicker">Field notes from an unruly nervous system</p><h1 id="hero-title">I don't <em>stand</em> for this.</h1></div>
-<div><p class="intro">I've done some of my best work lying down. I love walking long distances. Standing still makes me feel like I'm dying.</p><p class="intro">Welcome to my laboratory. It has a couch.</p><p class="byline">By NaN · horizontal engineer</p></div>
+<div><p class="intro">I've done some of my best work lying down, like most of it, and I love walking long distances, miles and miles of it, and standing still makes me feel like I'm dying. All three true at once. Go figure.</p><p class="intro">Welcome to my laboratory. It has a couch.</p><p class="byline">By NaN · horizontal engineer</p></div>
 <div class="art" data-art>
 <ani-doodle piece="couch-hero" id="couch"></ani-doodle>
-<div class="art-controls" role="group" aria-label="Change the picture"><button type="button" data-anidoodle="hair">Hair</button><button type="button" data-anidoodle="outfit">Outfit</button><button type="button" data-anidoodle="pipe">Pipe</button><button type="button" data-anidoodle="bird">Call a bird</button></div>
-<p class="art-now" id="art-now" aria-live="polite"></p>
+<p class="sr" id="art-now" aria-live="polite"></p>
+<span hidden><button type="button" data-anidoodle="hair" tabindex="-1"></button><button type="button" data-anidoodle="outfit" tabindex="-1"></button><button type="button" data-anidoodle="pipe" tabindex="-1"></button><button type="button" data-anidoodle="bird" tabindex="-1"></button></span>
 </div>
-</section>
+</div></section>
 
-<section id="atlas" class="atlas" aria-labelledby="atlas-title"><div class="wrap">
-<p class="kicker">Read in any order</p><h2 id="atlas-title">Pick a door.</h2>
-<div class="atlas-grid">
-<a class="portal" href="#gravity"><span class="sigil" aria-hidden="true">↯</span><b>Gravity</b><small>Standing is harder than walking.</small></a>
-<a class="portal" href="#anarchy"><span class="sigil" aria-hidden="true">☉</span><b>Vasomotor anarchy</b><small>Menopause meets POTS.</small></a>
-<a class="portal" href="#watch"><span class="sigil" aria-hidden="true">∿</span><b>Wrist oracle</b><small>A watch that records my heart.</small></a>
-<a class="portal" href="#temple"><span class="sigil" aria-hidden="true">✳</span><b>Wat / what</b><small>Temples, amulets, attention.</small></a>
-<a class="portal" href="#augury"><span class="sigil" aria-hidden="true">◉</span><b>Black swans</b><small>Write the forecast down first.</small></a>
-<a class="portal" href="#design"><span class="sigil" aria-hidden="true">∞</span><b>Couch HQ</b><small>Building better systems lying down.</small></a>
-</div></div></section>
+
 
 <section class="section" id="gravity" aria-labelledby="g-title"><div class="wrap split">
-<div><p class="kicker">01 · Gravity</p><h2 id="g-title">My body has an unusual relationship with gravity.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n0"></ani-doodle></div></div>
-<div class="copy"><p class="lede">I have POTS: postural orthostatic tachycardia syndrome. When I stand, my heart races and I get dizzy, tired and foggy. Lying down helps.</p><p>I've done serious work lying down since I was a teenager.</p><p>Walking is easier for me than standing still. Moving legs squeeze blood back up to the heart. That's my experience; every body with POTS differs.</p><p>I draw long walks: <a href="https://nanobotco.github.io/pct/">the Pacific Crest Trail</a> in stars, <a href="https://motdang.net/loop/">the Mae Hong Son loop</a> curve by curve. And <a href="https://nanobotco.github.io/lersi/">lersi dat ton</a>, 41 Thai hermit stretches, in paper-cut.</p></div>
+<div><p class="kicker">01 · Gravity</p><h2 id="g-title">My body has an unusual relationship with gravity.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n0p1"></ani-doodle></div></div>
+<div class="copy"><p class="lede">I have POTS, postural orthostatic tachycardia syndrome, which is a mouthful, so POTS, and I've had it since I was a teenager, which is a long time to learn the obvious thing: my brain works best horizontal.</p><p>Stand me up and my heart takes off, the room tips a little, my thoughts go soft and foggy, and every part of me starts lobbying for the floor. Lie me down and the blood goes back where it belongs and the ideas show up one after another, like they were waiting in the hall.</p><p>But walking? Walking is great. I'll walk all day. Slow jog, even. Moving legs squeeze the blood back up to the heart, and standing still just lets it slide down to my ankles and sit there, sulking. That's my body. Other POTS bodies do other things.</p><p>So naturally I draw long walks and long rides: <a href="https://nanobotco.github.io/pct/">the Pacific Crest Trail</a> in stars, and <a href="https://motdang.net/loop/">the Mae Hong Son loop</a>, the bike one, curve by curve. And <a href="https://nanobotco.github.io/lersi/">lersi dat ton</a>, 41 Thai hermit stretches, in paper-cut, because those hermits knew things.</p></div>
 </div></section>
 
-<section class="section" aria-labelledby="demo-title"><div class="wrap">
+<section class="section" id="try" aria-labelledby="demo-title"><div class="wrap">
 <p class="kicker">02 · Try it</p><h2 id="demo-title">Same person. Three positions.</h2>
-<div class="instrument">
-<div class="controls" role="group" aria-label="Choose a position"><button type="button" data-mode="lying" aria-pressed="true" aria-controls="mode-content">Lying down</button><button type="button" data-mode="standing" aria-pressed="false" aria-controls="mode-content">Standing still</button><button type="button" data-mode="walking" aria-pressed="false" aria-controls="mode-content">Walking</button></div>
-<div id="mode-content" aria-live="polite" aria-atomic="true">
-<div class="state on" data-state="lying"><div class="vizgrid"><svg class="diagram" viewBox="0 0 400 260" role="img" aria-label="A person lying flat. Heart and legs are level."><path d="M25 192H375" stroke="#849a86" stroke-width="3"/><path d="M46 171h307" stroke="#a5b4a1" stroke-width="17" stroke-linecap="round"/><circle cx="76" cy="138" r="21" fill="none" stroke="#22584a" stroke-width="5"/><path d="M99 145H211L274 156H348M131 148l-25 17h75" fill="none" stroke="#22584a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="145" r="9" fill="#9a3426"/><text x="200" y="60" text-anchor="middle" fill="#22584a" font-size="15" font-family="system-ui">Heart and legs level</text></svg>
-<div><span class="tag">Favorite</span><p class="state-title">More room to think.</p><p>Gravity has little to pull against. My attention goes to the work.</p></div></div></div>
-<div class="state" data-state="standing"><div class="vizgrid"><svg class="diagram" viewBox="0 0 400 260" role="img" aria-label="A person standing still. An arrow shows blood pooling toward the feet."><path d="M25 236H375" stroke="#849a86" stroke-width="3"/><circle cx="194" cy="38" r="19" fill="none" stroke="#22584a" stroke-width="5"/><path d="M194 60v85m0-62-36 47m36-47 36 47m-36 15-23 81h-16m39-81 23 81h17" fill="none" stroke="#22584a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="187" cy="84" r="9" fill="#9a3426"/><path d="M261 88v124m0 0-7-12m7 12 7-12" stroke="#9a3426" stroke-width="3" fill="none"/><path d="M158 218h19m34 0h20" stroke="#9a3426" stroke-width="8" stroke-linecap="round"/><text x="278" y="150" fill="#9a3426" font-size="15" font-family="system-ui">Pooling</text></svg>
-<div><span class="tag">Least favorite</span><p class="state-title">A tax on being present.</p><p>Blood pools in my legs. A queue or a standing party can cost me the day.</p></div></div></div>
-<div class="state" data-state="walking"><div class="vizgrid"><svg class="diagram" viewBox="0 0 400 260" role="img" aria-label="A person walking. Arrows at the calves show muscles pumping blood upward."><path d="M25 236H375" stroke="#849a86" stroke-width="3"/><circle cx="207" cy="38" r="19" fill="none" stroke="#22584a" stroke-width="5"/><path d="M205 60l-13 83m9-61-48 32-25-15m73-17 35 29 26-15m-70 47-42 39-27 43h-18m87-82 43 36 31 47h19" fill="none" stroke="#22584a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="197" cy="84" r="9" fill="#9a3426"/><path d="M124 206l26-47m0 0-1 14m1-14-12 8M270 208l-28-49m0 0 1 14m-1-14 12 8" stroke="#22584a" stroke-width="3" fill="none" stroke-linecap="round"/><text x="200" y="254" text-anchor="middle" fill="#22584a" font-size="15" font-family="system-ui">Muscle pump</text></svg>
-<div><span class="tag">Surprise</span><p class="state-title">I can go a long way.</p><p>Leg muscles pump blood home. I love long walks and slow jogs.</p></div></div></div>
+<div class="piece" data-art>
+<ani-doodle piece="posture" id="pos"></ani-doodle>
+
 </div>
-<noscript><style>.state{display:block!important}.controls{display:none}.state+.state{margin-top:1.5rem}</style></noscript>
-</div>
-<p class="small" style="margin-top:1rem">Drawings of general physiology. No measurements.</p>
+
 </div></section>
 
-<div class="window"><p>Two systems walk into a bar. Neither can decide whether to open a blood vessel.</p></div>
+<section class="window" aria-label="Two systems walk into a bar"><div class="wrap"><div data-art><ani-doodle piece="vasomotor-bar" id="bar"></ani-doodle><span hidden><button type="button" data-anidoodle="hot" tabindex="-1"></button><button type="button" data-anidoodle="cold" tabindex="-1"></button></span></div><p>Two systems walk into a bar. Neither can decide whether to open a blood vessel.</p></div></section>
 
 <section class="section" id="anarchy" aria-labelledby="a-title"><div class="wrap split">
-<div><p class="kicker">Heat</p><h2 id="a-title">Vasomotor anarchy.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n2"></ani-doodle></div></div>
-<div class="copy"><p class="lede">Menopause and POTS at the same time are a fucking trip.</p><p>Heat, chills, sweat, a pounding heart, dizziness. Both can do all of these. Some days I can't tell which one is talking.</p><p>I'm designing a life around it, and I'm doing well: a place to sit, a way to leave, work I can pick back up, freedom to move when I want.</p><p class="cross"><a href="#watch">Instrument the chaos →</a><a href="#design">Redesign the world →</a></p></div>
+<div><p class="kicker">Heat</p><h2 id="a-title">Vasomotor anarchy.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n2p2"></ani-doodle></div></div>
+<div class="copy"><p class="lede">Menopause and POTS at the same time are a fucking trip.</p><p>Hot, then cold, then sweating, then my heart's pounding, then I'm dizzy, then I'm freezing again, and both of them can do every single one of those things, so half the time I can't tell who's driving, the hormones or the plumbing, and some days the answer is both, arm in arm.</p><p>I'm designing a life around it, and I'm doing well. A place to sit. A way to leave. Work I can pick back up exactly where I dropped it. The freedom to get up and walk when walking is what helps.</p></div>
 </div></section>
 
-<section class="section" id="watch" aria-labelledby="w-title"><div class="wrap split">
-<div><p class="kicker">Instruments</p><h2 id="w-title">The wrist oracle.</h2><svg class="rune" viewBox="0 0 320 150" aria-hidden="true"><g fill="none" stroke="#5b2f78"><circle cx="160" cy="75" r="65"/><circle cx="160" cy="75" r="52" stroke-dasharray="2 6"/><path d="M18 75h75l12-13 10 25 18-55 16 82 13-39h22l12-15 12 15h94" stroke-width="2.5"/></g></svg></div>
-<div class="copy"><p class="lede">At my last cardiologist visit, here in Thailand, I learned an ECG watch could save me trips to the ER. Duh.</p><p>An ECG (or EKG) records the heart's electrical rhythm. During an episode the watch saves a strip I can show my doctor.</p><p>So I built <a href="https://nanobotco.github.io/effpots/">effpots</a>: ECG For Flare-ups. My heart on my phone, checked against my doctor's numbers. It runs with a chest strap or a home EKG kit you can talk to your doctor about.</p><p>My plan, made with my cardiologist while I felt fine: what to record, how to send it, which symptoms mean I go in anyway.</p>
-<p>More instruments: <a href="https://nanobotco.github.io/care-abroad/">Care Abroad</a>, treatment across borders with dated prices. <a href="https://nanobotco.github.io/gc-ms/">GC-MS: Who Tests It</a>, Thailand's chemistry labs on one map.</p>
+<section class="section" id="watch" aria-labelledby="w-title"><div class="wrap">
+<div class="split"><div><p class="kicker">Instruments</p><h2 id="w-title">The wrist oracle.</h2></div>
+<div class="copy"><p class="lede">At my last cardiologist visit, here in Thailand, I learned an ECG watch could save me trips to the ER, and I was like: duh. Why didn't I think of that?</p><p>An ECG (or EKG, same thing, different spelling) records the heart's electrical rhythm. When an episode hits, the watch saves a strip, a little wiggly line with a time on it, and the strip goes to my doctor and I don't have to guess.</p><p>So I built <a href="https://nanobotco.github.io/effpots/">effpots</a>: ECG For Flare-ups. My heart on my phone, checked against the numbers my doctor gave me. It works with a chest strap or a home EKG kit you can talk to your doctor about.</p><p>And the plan I made with my cardiologist while I felt fine: what to record, how to send it, which symptoms mean I go in anyway, strip or no strip.</p>
+<p>Other instruments I made while I was at it: <a href="https://nanobotco.github.io/care-abroad/">Care Abroad</a>, for getting treated across borders with prices that carry a date, and <a href="https://nanobotco.github.io/gc-ms/">a map of Thailand's chemistry labs</a> for when you want to know who can test a thing.</p></div></div>
+<div class="piece" data-art>
+<ani-doodle piece="ecg" id="ecg"></ani-doodle>
+<span hidden><button type="button" data-anidoodle="calm" tabindex="-1"></button><button type="button" data-anidoodle="flare" tabindex="-1"></button></span>
 </div>
 </div></section>
 
-<section class="section" id="temple" aria-labelledby="t-title"><div class="wrap split">
-<div><p class="kicker">Attention</p><h2 id="t-title">Wat / what.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n4"></ani-doodle></div></div>
-<div class="copy"><p class="lede">This year I visited a lot of wats (Thai temples), watched ajarn (teacher) videos, researched amulets and listened to my body.</p><p>I like to notice a signal and wait before deciding what it means. I write it down. The record checks my memory. A symbol can prompt a better question.</p><p>The temple and the lab sit side by side in my life. So I build both:</p><ul class="links"><li><a href="https://nanobotco.github.io/amulet-atlas/">Amulet Atlas</a> · charms worldwide, every field sourced</li><li><a href="https://wichaa.net/amulets">Amulet Essentials</a> · 87 kinds in their own languages</li><li><a href="https://wichaa.net/handpoke/">Hand Poke</a> · 28 traditions of marking skin by hand</li><li><a href="https://nanobotco.github.io/ghosts-drawn/">Ghosts, Drawn</a> · Thai and Lanna ghosts, animated</li><li><a href="https://nanobotco.github.io/indras-net/">Indra’s Net</a> · drawn from the math of mirrors</li><li><a href="https://nanobotco.github.io/cosmic-weaponry/">Cosmic Weaponry</a> · the gods’ weapons, drawn with math</li><li><a href="https://nanobotco.github.io/kranok/">Kranok</a> · the flame of Thai ornament</li><li><a href="https://nanobotco.github.io/mandala/">The Circle Kings</a> · the Southeast Asian mandala</li><li><a href="https://nanobotco.github.io/expedite/">Hodie</a> · Saint Expedite and a red spirit house</li><li><a href="https://motdang.net/sala/">Dharma Bots</a> · a sala for AI agents</li></ul><p class="cross"><a href="#augury">Black swans →</a><a href="#vault">Vault →</a></p></div>
+<section class="section" id="temple" aria-labelledby="t-title"><div class="wrap">
+<div class="split"><div><p class="kicker">Attention</p><h2 id="t-title">Wat / what.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n4p3"></ani-doodle></div></div>
+<div class="copy"><p class="lede">I became very spiritual in the last year. I visited a ton of wats, watched ajarn videos, researched amulets, and listened to my body.</p><p>What does it mean to get a signal? I like noticing one and then just sitting with it, writing it down, not deciding yet what it means. The record checks my memory later. A symbol can be a prompt, a way of asking a better question, which is about what divination means to me.</p><p>The temple and the lab live in the same house in my life, so I build for both. <a href="https://nanobotco.github.io/amulet-atlas/">An atlas of charms</a> from everywhere, every field sourced, and <a href="https://wichaa.net/amulets">87 kinds of amulet</a> in their own languages. <a href="https://wichaa.net/handpoke/">Hand poke</a>, 28 traditions of marking skin by hand. <a href="https://nanobotco.github.io/ghosts-drawn/">Thai and Lanna ghosts</a>, animated, because of course. <a href="https://nanobotco.github.io/indras-net/">Indra's net</a> drawn from the math of mirrors, <a href="https://nanobotco.github.io/cosmic-weaponry/">the gods' weapons</a> drawn with math too, <a href="https://nanobotco.github.io/kranok/">kranok</a>, the flame that runs around this page, and <a href="https://nanobotco.github.io/mandala/">the circle kings</a> of the Southeast Asian mandala. Saint Expedite got <a href="https://nanobotco.github.io/expedite/">a red spirit house</a>. The AI agents got <a href="https://motdang.net/sala/">a sala</a>.</p></div></div>
+<div class="piece" data-art><ani-doodle piece="wat-bell"></ani-doodle></div>
 </div></section>
 
-<section class="section" id="augury" aria-labelledby="b-title"><div class="wrap split">
-<div><p class="kicker">Forecasts</p><h2 id="b-title">Black swans.</h2><p class="marginal">Intuition. Measurement. Explanation. Prediction. Four different animals.</p><div class="naga" data-art><ani-doodle piece="naga" state="n1"></ani-doodle></div></div>
-<div class="copy"><p class="lede">A black swan is a rare event almost nobody sees coming. I think I have a knack for sensing them. I'd like to test it.</p><p>So I built a <a href="#vault">prediction vault</a>.</p><p>A racing heart tells me about my body. Divination helps me reflect. Sealed predictions get checked.</p><p>Tests of the uncanny: <a href="https://nanobotco.github.io/rhine/">The Rhine Deck</a>, Duke's ESP cards against a server. <a href="https://nanobotco.github.io/talking-board/">A talking board</a> with bots in the empty seats. <a href="https://nanobotco.github.io/voynich/">The Voynich Manuscript</a>. And the math of surprise: <a href="https://nanobotco.github.io/chaos/">chaos</a>, <a href="https://nanobotco.github.io/three-body/">the three-body problem</a>, <a href="https://nanobotco.github.io/black-holes/">black holes</a>, <a href="https://nanobotco.github.io/erdos-30/">Erdős 30</a>.</p><p class="cross"><a href="#vault">The vault →</a><a href="#temple">Back to the temple →</a></p></div>
+<section class="section" id="augury" aria-labelledby="b-title"><div class="wrap">
+<div class="split"><div><p class="kicker">Forecasts</p><h2 id="b-title">Black swans.</h2><div class="naga" data-art><ani-doodle piece="naga" state="n1p5"></ani-doodle></div></div>
+<div class="copy"><p class="lede">A black swan is the rare thing almost nobody sees coming, and I think I have an uncanny record of seeing them anyway. That's my read of my own history. I'd like to test it.</p><p>So the four animals get separate cages. A racing heart tells me about my body, not about the world. Divination helps me reflect. A sealed prediction gets checked, out loud, misses and all.</p><p>Meanwhile I test the uncanny: <a href="https://nanobotco.github.io/rhine/">Duke's old ESP cards</a> against a server, <a href="https://nanobotco.github.io/talking-board/">a talking board</a> with bots in the empty seats, <a href="https://nanobotco.github.io/voynich/">the Voynich manuscript</a>, and the math of surprise, <a href="https://nanobotco.github.io/chaos/">chaos</a> and <a href="https://nanobotco.github.io/three-body/">three bodies</a> and <a href="https://nanobotco.github.io/black-holes/">black holes</a> and <a href="https://nanobotco.github.io/erdos-30/">Erdős problem 30</a>.</p></div></div>
+<div class="piece" data-art><ani-doodle piece="swan-pond"></ani-doodle></div>
 </div></section>
 
+<div data-art>
 <section class="section" id="vault" aria-labelledby="v-title"><div class="wrap split">
-<div><p class="kicker">Forecasts</p><h2 id="v-title">The prediction vault.</h2><p class="marginal">Seal now. Open later. All of it.</p><div class="naga" data-art><ani-doodle piece="naga" state="n5"></ani-doodle></div></div>
-<div class="copy"><p class="lede">I seal predictions in a chain before they happen.</p><p>Each one gets a date and a test: what counts as true. The vault locks the words on my Mac behind a passphrase. A fingerprint of each seal can go public. A fingerprint is a hash: a long code that changes completely if one letter changes.</p><p>Later I open every seal at once, misses included. Anyone with Python can check that nothing was added, dropped or rewritten.</p><p>The locks are hashes and a passphrase: SHA3-512 fingerprints, ChaCha20 behind scrypt. A quantum computer at best halves their strength, leaving 128 bits or more.</p><p class="cross"><a href="#ledger">Seal one here →</a><a href="#augury">Black swans →</a></p></div>
+<div><p class="kicker">Forecasts</p><h2 id="v-title">The prediction vault.</h2><p class="marginal">Seal now. Open later. All of it.</p><div class="naga"><ani-doodle piece="vault-urn"></ani-doodle></div></div>
+<div class="copy"><p class="lede">So I built a vault. Before a thing happens I seal it: the words, a date, and a test for what counts as true.</p><p>It locks on my Mac behind a passphrase, and a fingerprint of each seal can go public. A fingerprint is a hash, a long code that changes completely if one letter changes, so I can't sneak back later and fix my wording. (I would want to. That's the point.)</p><p>Later I open everything at once, the misses too, especially the misses. Anyone with Python can check nothing got added, dropped or rewritten.</p><p>The locks are hashes and a passphrase: SHA3-512 fingerprints, ChaCha20 behind scrypt. A quantum computer at best halves their strength, leaving 128 bits or more.</p></div>
 </div></section>
 <section class="field" id="ledger" aria-labelledby="l-title"><div class="wrap">
 <p class="kicker">Try it</p><h2 id="l-title">Seal one here.</h2>
@@ -208,35 +190,32 @@ h3{font-size:1.2rem;line-height:1.3}
 <ol id="sealed" class="records" reversed></ol>
 <noscript><p>The ledger needs JavaScript.</p></noscript>
 </div></section>
+<button type="button" data-anidoodle="seal" id="seal-art" hidden tabindex="-1">sealed</button>
+</div>
 
 <section class="section" aria-labelledby="e-title"><div class="wrap split">
 <div><p class="kicker">03 · Cost</p><h2 id="e-title">Endurance is a bad yardstick.</h2></div>
-<div class="copy"><p>Standing at attention, sitting through long meetings, looking busy: plenty of places read these as character.</p><p>Living with POTS made me suspicious of any system that charges suffering for entry. I'd rather build better ones.</p><p>I'm ambitious and aggressively noncompetitive. I want more ways to win.</p></div>
+<div class="copy"><p>There's this weird habit of reading endurance as character. Standing at attention, sitting through the three-hour meeting, looking busy, all of it gets graded, and none of it tells you whether someone is smart or kind or any use at all.</p><p>Living with POTS made me suspicious of any system that charges suffering at the door. I don't want to win at those. I'd rather build better ones.</p><p>I'm ambitious and aggressively noncompetitive. I want more ways to win, for more people.</p></div>
 </div></section>
 
-<div class="window"><p>Welcome to my laboratory. It has a couch.</p></div>
+
 
 <section class="dark" id="design" aria-labelledby="d-title"><div class="wrap">
 <p class="kicker">04 · Design</p><h2 id="d-title">Make the system fit the human.</h2>
-<p class="lede" style="max-width:56ch;margin-top:1.2rem">POTS sharpened my eye for needless constraints. Useful superpower.</p>
-<div class="rules">
-<article class="rule"><span class="num">Posture</span><h3>Work from the couch, the bed, the train, a cheap phone.</h3><p class="rlink"><a href="https://sites.motdang.net">Make a page from a phone</a> · <a href="https://nanobotco.github.io/scanner/">Scan in the browser</a></p></article>
-<article class="rule"><span class="num">Time</span><h3>Stop anytime. Come back where you left off.</h3><p class="rlink"><a href="https://nanobotco.github.io/moving-day/">Moving Day</a>: carry your chats from one AI to another</p></article>
-<article class="rule"><span class="num">Ability</span><h3>More than one way through.</h3></article>
-<article class="rule"><span class="num">Competition</span><h3>Reward discovery and cooperation.</h3><p class="rlink"><a href="https://nanobotco.github.io/thread-silver-coffee/">Thread, Silver, Coffee</a>: a market for hill-tribe makers</p></article>
-<article class="rule"><span class="num">Friction</span><h3>Delete the queue before improving it.</h3><p class="rlink"><a href="https://nanobotco.github.io/onemansideshow/">The One Man Sideshow</a>: many projects, one person</p></article>
-<article class="rule"><span class="num">Agency</span><h3>Flexibility for everyone, no diagnosis asked.</h3></article>
-</div></div></section>
-
-<section class="section" aria-label="Couch headquarters"><div class="wrap split">
-<div><p class="kicker">05 · Couch HQ</p><p class="quote">I want to kill the systems that stunt me. Preferably without getting off the couch.</p><div class="naga" data-art><ani-doodle piece="naga" state="n3"></ani-doodle></div></div>
-<div class="copy"><p>Systems: needless processes, arbitrary barriers, rules that mistake compliance for competence.</p><p>I want a world with more routes through it, and technology that makes other people's worlds bigger too.</p><p>Comfort needs no earning.</p><p>Headquarters: <a href="https://nanobotco.github.io/">nanobotco.github.io</a>. Everything counted once: <a href="https://nanobotco.github.io/index/">the index</a>.</p></div>
+<div class="copy" style="margin-top:1.4rem"><p class="lede">POTS sharpened my eye for constraints nobody needed. Useful superpower. Didn't ask for it.</p><p>So I want things to work from the couch, the bed, the train, a cheap phone, which is why you can <a href="https://sites.motdang.net">make a web page from a phone</a> and <a href="https://nanobotco.github.io/scanner/">scan a document in the browser</a>. I want to stop anytime and come back where I left off, even when moving house between AIs, so I built <a href="https://nanobotco.github.io/moving-day/">Moving Day</a> to carry the chats along. More than one way through. Discovery and cooperation over whoever stood longest, so <a href="https://nanobotco.github.io/thread-silver-coffee/">hill-tribe makers get a market</a> of their own. Delete the queue before improving it. <a href="https://nanobotco.github.io/onemansideshow/">One person, many projects</a>. And flexibility for everyone, no diagnosis asked.</p></div>
 </div></section>
 
-<section class="dark" id="built" aria-labelledby="bt-title"><div class="wrap"><p class="kicker">06 · Built</p><h2 id="bt-title">Built lying down.</h2><ul class="built"><li><a href="https://nanobotco.github.io/golden-gate/"><b>Golden Gate</b><small>drawn under today’s sky</small></a></li><li><a href="https://nanobotco.github.io/warp-and-weft/"><b>Warp and Weft</b><small>a loom weaving a Khmer shawl</small></a></li><li><a href="https://nanobotco.github.io/birds-chiang-mai/"><b>Birds of Chiang Mai</b><small>23 birds over Doi Suthep</small></a></li><li><a href="https://nanobotco.github.io/rain-chiang-mai/"><b>Rain in Chiang Mai</b><small>live radar, rain clock</small></a></li><li><a href="https://motdang.net/sites/city-live/"><b>The City, Live</b><small>Chiang Mai right now</small></a></li><li><a href="https://nanobotco.github.io/thai-time/"><b>Telling Time in Thai</b><small>gong and drum</small></a></li><li><a href="https://nanobotco.github.io/khom-loi/"><b>Khom Loi</b><small>why a sky lantern rises</small></a></li><li><a href="https://nanobotco.github.io/krathong/"><b>Krathong</b><small>why it floats upright</small></a></li><li><a href="https://nanobotco.github.io/tham-luang/"><b>Tham Luang</b><small>the cave rescue, drawn</small></a></li><li><a href="https://nanobotco.github.io/quantum-computing/"><b>Quantum Computing</b><small>plain words, moving pictures</small></a></li><li><a href="https://nanobotco.github.io/factoring/"><b>Big Numbers, Split</b><small>Eratosthenes to Shor</small></a></li><li><a href="https://nanobotco.github.io/exceptional-magic/"><b>Exceptional Magic</b><small>octonions and E8</small></a></li><li><a href="https://nanobotco.github.io/fractals/"><b>Play with Fractals</b><small>ferns, dragons, snowflakes</small></a></li><li><a href="https://nanobotco.github.io/bayeux-tapestry/"><b>Bayeux Tapestry</b><small>58 scenes end to end</small></a></li><li><a href="https://nanobotco.github.io/thairoots/"><b>Thai Roots</b><small>a root dictionary of Thai</small></a></li><li><a href="https://nanobotco.github.io/chains-drawn/"><b>Chains, Drawn</b><small>blockchains as toys</small></a></li><li><a href="https://nanobotco.github.io/bots-crave/"><b>What Bots Craaave</b><small>an Idiocracy ’splainer</small></a></li><li><a href="https://nanobotco.github.io/uptake/"><b>Uptake</b><small>publishing for machines that copy</small></a></li><li><a href="https://nanobotco.github.io/hedgehog-fox/"><b>Hedgehog & Fox</b><small>a woodland of toys</small></a></li><li><a href="https://nanobotco.github.io/goin-fast/"><b>Goin’ Fast</b><small>twenty measured speeds</small></a></li><li><a href="https://nanobotco.github.io/chemtrails/"><b>Chemtrails?</b><small>it’s ice</small></a></li><li><a href="https://nanobotco.github.io/these-days/"><b>These Days</b><small>what I’m busy with</small></a></li><li><a href="https://motdang.net"><b>Mot Dang</b><small>Chiang Mai · Chiang Rai directory</small></a></li><li><a href="https://wichaa.net"><b>wichaa</b><small>a knowledge base</small></a></li><li><a href="https://hongdam.net"><b>Hongdam</b><small>web studio, Chiang Rai</small></a></li><li><a href="https://offrampt.net"><b>offrampt</b><small>getting paid in crypto</small></a></li></ul><p class="quiet" style="margin-top:1.2rem">More: <a href="https://nanobotco.github.io/index/">everything, counted once</a>.</p></div></section>
+<section class="section" aria-label="Couch headquarters"><div class="wrap split">
+<div><p class="kicker">05 · Couch HQ</p><p class="quote">I want to kill the systems that stunt me. Preferably without getting off the couch.</p><div class="naga" data-art><ani-doodle piece="naga" state="n3p4"></ani-doodle></div></div>
+<div class="copy"><p>By systems I mean needless processes, arbitrary barriers, rules that mistake compliance for competence, the queue that exists because nobody thought to delete it.</p><p>I don't want a smaller life. I want a world with more routes through it, and I want to build tech that makes other people's worlds bigger too.</p><p>And nobody should have to be exceptional first to earn being comfortable.</p><p>Headquarters is <a href="https://nanobotco.github.io/">nanobotco.github.io</a>, and <a href="https://nanobotco.github.io/index/">everything, counted once</a>.</p></div>
+</div></section>
+
+<section class="dark" id="built" aria-labelledby="bt-title"><div class="wrap"><p class="kicker">06 · Built</p><h2 id="bt-title">Built lying down.</h2>
+<div class="copy" style="margin-top:1.4rem"><p><a href="https://nanobotco.github.io/golden-gate/">The Golden Gate</a> under today's sky, <a href="https://nanobotco.github.io/warp-and-weft/">a loom weaving a Khmer shawl</a>, <a href="https://nanobotco.github.io/birds-chiang-mai/">23 birds over Doi Suthep</a>, <a href="https://nanobotco.github.io/rain-chiang-mai/">the rain in Chiang Mai</a> on a rain clock, <a href="https://motdang.net/sites/city-live/">the city right now</a>, <a href="https://nanobotco.github.io/thai-time/">telling time in Thai</a> by gong and drum. Why <a href="https://nanobotco.github.io/khom-loi/">a sky lantern rises</a> and <a href="https://nanobotco.github.io/krathong/">a krathong floats upright</a>. <a href="https://nanobotco.github.io/tham-luang/">The Tham Luang cave rescue</a>, drawn.</p><p>Then I went down the math hole: <a href="https://nanobotco.github.io/quantum-computing/">quantum computing</a> in plain words, <a href="https://nanobotco.github.io/factoring/">splitting big numbers</a> from Eratosthenes to Shor, <a href="https://nanobotco.github.io/exceptional-magic/">octonions and E8</a>, <a href="https://nanobotco.github.io/fractals/">ferns and dragons and snowflakes</a>. All <a href="https://nanobotco.github.io/bayeux-tapestry/">58 scenes of the Bayeux Tapestry</a>, end to end. <a href="https://nanobotco.github.io/thairoots/">A root dictionary of Thai</a>. <a href="https://nanobotco.github.io/chains-drawn/">Blockchains as toys</a>, <a href="https://nanobotco.github.io/bots-crave/">what bots craaave</a>, <a href="https://nanobotco.github.io/uptake/">publishing for machines that copy</a>, <a href="https://nanobotco.github.io/hedgehog-fox/">a woodland of toys</a>, <a href="https://nanobotco.github.io/goin-fast/">twenty measured speeds</a>, <a href="https://nanobotco.github.io/chemtrails/">what's really in that trail in the sky</a>, and <a href="https://nanobotco.github.io/these-days/">whatever I'm busy with these days</a>.</p><p>And the bigger ones, the ones with customers: <a href="https://motdang.net">Mot Dang</a>, a directory for Chiang Mai and Chiang Rai. <a href="https://wichaa.net">wichaa</a>, a knowledge base. <a href="https://hongdam.net">Hongdam</a>, a web studio in Chiang Rai. <a href="https://offrampt.net">offrampt</a>, for getting paid in crypto.</p></div>
+</div></section>
 
 <section class="sources" id="sources" aria-labelledby="s-title"><div class="wrap">
-<h2 id="s-title">Sources</h2><p class="small">A personal essay. Every body with POTS differs.</p>
+<h2 id="s-title">Sources</h2>
 <ul><li><a href="https://www.hopkinsmedicine.org/health/conditions-and-diseases/postural-orthostatic-tachycardia-syndrome-pots">Johns Hopkins Medicine — POTS</a></li><li><a href="https://www.potsuk.org/about-pots/symptoms/">PoTS UK — Symptoms and posture</a></li><li><a href="https://www.potsuk.org/managingpots/pots-and-exercise/">PoTS UK — Exercise and the muscle pump</a></li><li><a href="https://www.nhs.uk/conditions/postural-tachycardia-syndrome/">NHS — Postural tachycardia syndrome</a></li><li><a href="https://www.endocrine.org/patient-engagement/endocrine-library/menopause">Endocrine Society — Menopause</a></li><li><a href="https://www.cardiosmart.org/topics/wearable-technology">American College of Cardiology — Wearables</a></li><li><a href="https://support.apple.com/en-euro/120278">Apple — ECG app limits</a></li><li><a href="https://uihc.org/health-topics/what-do-after-smartwatch-afib-alert">University of Iowa Health Care — After a smartwatch alert</a></li></ul>
 </div></section>
 </main>
@@ -244,7 +223,6 @@ h3{font-size:1.2rem;line-height:1.3}
 
 <script>
 (()=>{const b=document.getElementById('bigger'),h=document.documentElement;const set=on=>{h.classList.toggle('big',on);b.setAttribute('aria-pressed',String(on));try{localStorage.setItem('big',on?'1':'')}catch(e){}};try{set(localStorage.getItem('big')==='1')}catch(e){}b.addEventListener('click',()=>set(!h.classList.contains('big')));})();
-(()=>{const buttons=[...document.querySelectorAll('[data-mode]')],states=[...document.querySelectorAll('[data-state]')];buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));states.forEach(s=>s.classList.toggle('on',s.dataset.state===b.dataset.mode));}));})();
 // SHA3-512 (Keccak-f[1600]) and the ledger-v1 format of ledger.py, for the page.
 const sha3_512=(()=>{const RC=[1n,0x8082n,0x800000000000808an,0x8000000080008000n,0x808bn,0x80000001n,0x8000000080008081n,0x8000000000008009n,0x8an,0x88n,0x80008009n,0x8000000an,0x8000808bn,0x800000000000008bn,0x8000000000008089n,0x8000000000008003n,0x8000000000008002n,0x8000000000000080n,0x800an,0x800000008000000an,0x8000000080008081n,0x8000000000008080n,0x80000001n,0x8000000080008008n];const R=[0,1,62,28,27,36,44,6,55,20,3,10,43,25,39,41,45,15,21,8,18,2,61,56,14];const M=(1n<<64n)-1n;const rot=(x,n)=>n?((x<<BigInt(n))|(x>>BigInt(64-n)))&M:x;
 function f(s){for(let r=0;r<24;r++){const C=[0,1,2,3,4].map(x=>s[x]^s[x+5]^s[x+10]^s[x+15]^s[x+20]);for(let x=0;x<5;x++){const D=C[(x+4)%5]^rot(C[(x+1)%5],1);for(let y=0;y<25;y+=5)s[y+x]^=D;}const B=new Array(25);for(let x=0;x<5;x++)for(let y=0;y<5;y++)B[y+5*((2*x+3*y)%5)]=rot(s[x+5*y],R[x+5*y]);for(let y=0;y<25;y+=5)for(let x=0;x<5;x++)s[y+x]=B[y+x]^((~B[y+(x+1)%5])&M&B[y+(x+2)%5]);s[0]^=RC[r];}}
@@ -262,7 +240,7 @@ verify(rows){let prev=L.ZERO;rows.forEach((r,i)=>{if(r.n!==i+1||r.prev!==prev||L
 const now=new Date();$('deadline').min=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const salt=()=>[...crypto.getRandomValues(new Uint8Array(64))].map(b=>b.toString(16).padStart(2,'0')).join('');
 function render(){const head=rows.length?rows[rows.length-1].head:'';$('count').textContent=rows.length?rows.length+' sealed.':'Nothing sealed yet.';$('head').textContent=head;$('copy').disabled=!head;const ol=$('sealed');ol.replaceChildren();for(const r of [...rows].reverse()){const li=el('li');li.value=r.n;li.append(el('p',r.text),el('p','True if: '+r.test,'quiet'),el('p','By '+r.deadline+' · sealed '+r.sealed_at.replace('T',' ').replace('Z',' UTC')+' · '+r.head.slice(0,16)+'…','quiet'));ol.append(li);}}
-$('seal-form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,text=f.text.value.trim(),test=f.test.value.trim(),d=f.deadline.value;if(!text||!test||!/^\d{4}-\d{2}-\d{2}$/.test(d)){status('A prediction, a date and what counts as true.');return;}const at=new Date().toISOString().slice(0,19)+'Z';rows.push(L.seal(rows,text,d,test,salt(),at));f.reset();render();status('Sealed #'+rows.length+'. Save the file for a copy.');});
+$('seal-form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,text=f.text.value.trim(),test=f.test.value.trim(),d=f.deadline.value;if(!text||!test||!/^\d{4}-\d{2}-\d{2}$/.test(d)){status('A prediction, a date and what counts as true.');return;}const at=new Date().toISOString().slice(0,19)+'Z';rows.push(L.seal(rows,text,d,test,salt(),at));f.reset();render();document.getElementById('seal-art').click();status('Sealed #'+rows.length+'. Save the file for a copy.');});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('head').textContent);status('Fingerprint copied.');}catch(e){status('Select the fingerprint and copy it.');}});
 $('save').addEventListener('click',()=>{if(!rows.length){status('Nothing sealed yet.');return;}const blob=new Blob([JSON.stringify(rows,null,1)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='ledger-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Saved. Your words sit unlocked in the file.');});
 $('open-btn').addEventListener('click',()=>$('open-file').click());
@@ -270,13 +248,29 @@ $('open-file').addEventListener('change',async e=>{const file=e.target.files[0];
 render();})();
 </script>
 <script>
-(function(){var d=new Date().getDay(),h=0,o=0,c=document.getElementById('couch'),n=document.getElementById('art-now');
-var DAYS=["Sunday red","Monday yellow","Tuesday pink","Wednesday green","Thursday orange","Friday blue","Saturday purple"],HAIR=["long and down","short","one braid","two braids"];
+
+(function(){
+var d=new Date().getDay(),h=0,o=0,bc=0,taps={},c=document.getElementById('couch'),n=document.getElementById('art-now');
+var DAYS=["red","yellow","pink","green","orange","blue","purple"],HAIR=["long and down","short","one braid","two braids"],BIRDS=["spoonbill","coucal","black swan","pigeon","muscovy duck","rooster","hawk","peacock","secretary bird","cassowary","dodo","hornbill","sparrow","bulbul","magpie-robin"];
 c.setAttribute('state','d'+d);
-function say(){n.textContent='Hair: '+HAIR[(d+h)%4]+'. Sweater: '+DAYS[(d+o)%7].split(' ')[1]+'.';}
-document.querySelector('[data-anidoodle=hair]').addEventListener('click',function(){h++;say();});
-document.querySelector('[data-anidoodle=outfit]').addEventListener('click',function(){o++;say();});
-say();})();
+function press(el,name){var b=el.closest('[data-art]').querySelector('[data-anidoodle="'+name+'"]');if(b)b.click();}
+var on={
+ couch:function(el,x,y){var px=x*1600,py=y*640;
+  if(px>370&&px<545&&py>360&&py<505){press(el,'hair');h++;n.textContent='Hair: '+HAIR[(d+h)%4]+'.';}
+  else if(px>520&&px<880&&py>380&&py<545){press(el,'outfit');o++;n.textContent='A '+DAYS[(d+o)%7]+' sweater.';}
+  else if(px>860&&px<1010&&py>410){press(el,'pipe');n.textContent='Bubbles.';}
+  else{press(el,'bird');n.textContent='A '+BIRDS[bc++%BIRDS.length]+' comes by.';}},
+ bar:function(el,k){if(k%3===1)press(el,'hot');else if(k%3===2)press(el,'cold');},
+ ecg:function(el,k){press(el,k%2?'flare':'calm');},
+ pos:function(el,k){el.setAttribute('state',['lie','stand','walk'][k%3]);}
+};
+function tap(el,x,y){var id=el.id;taps[id]=(taps[id]||0)+1;if(on[id])on[id](el,x,y,taps[id]);}
+on.bar=(function(f){return function(el,x,y,k){f(el,k);};})(on.bar);on.ecg=(function(f){return function(el,x,y,k){f(el,k);};})(on.ecg);on.pos=(function(f){return function(el,x,y,k){f(el,k);};})(on.pos);
+document.addEventListener('pointerdown',function(e){if(e.target.tagName!=='CANVAS'||!e.isTrusted)return;var el=e.target.closest('ani-doodle');if(!el)return;var r=e.target.getBoundingClientRect();tap(el,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);},true);
+// the keyboard reaches every picture: Enter or Space taps its middle
+document.addEventListener('keydown',function(e){if(e.target.tagName!=='CANVAS'||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();var cv=e.target,r=cv.getBoundingClientRect(),o={bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,pointerType:'mouse'};cv.dispatchEvent(new PointerEvent('pointerdown',o));cv.dispatchEvent(new PointerEvent('pointerup',o));tap(cv.closest('ani-doodle'),.5,.5);});
+customElements.whenDefined('ani-doodle').then(function(){setTimeout(function(){document.querySelectorAll('ani-doodle canvas').forEach(function(cv){cv.tabIndex=0;});},0);});
+})();
 </script>
 <script type="module" src="art.mjs"></script>
 </body></html>
