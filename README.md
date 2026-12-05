@@ -1,2 +1,5 @@
-# dont-stand
-I Don't Stand for This — field notes on POTS, menopause, temples, a prediction vault and working lying down
+# I Don't Stand for This
+
+Field notes from an unruly nervous system, by NaN.
+
+https://nanobotco.github.io/dont-stand/
